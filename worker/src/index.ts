@@ -284,7 +284,8 @@ export default {
 				return Response.redirect(targetUrl, 302);
 			}
 
-			return new Response('Not Found', { status: 404 });
+			// Redirect dead links to the fancy 404 page on the frontend
+			return Response.redirect('https://shrynkly.vercel.app/not-found', 302);
 		}
 
 		return new Response('URL Shortener API', { headers: corsHeaders });

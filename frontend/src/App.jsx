@@ -12,13 +12,14 @@ import HowItWorks from './pages/HowItWorks';
 import Dashboard from './pages/Dashboard';
 import CookieConsent from './components/CookieConsent';
 import { useAuth } from './context/AuthContext';
+import NotFound from './pages/NotFound';
 
 function RedirectHandler() {
   const { shortCode } = useParams();
   
   useEffect(() => {
     // If it's a known frontend route that somehow slipped through, don't redirect
-    const knownRoutes = ['faq', 'pricing', 'about', 'disclaimer', 'how-it-works', 'dashboard'];
+    const knownRoutes = ['faq', 'pricing', 'about', 'disclaimer', 'how-it-works', 'dashboard', 'not-found'];
     if (knownRoutes.includes(shortCode)) return;
 
     const apiUrl = import.meta.env.VITE_API_URL;
@@ -511,6 +512,7 @@ function App() {
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/not-found" element={<NotFound />} />
           <Route path="/:shortCode" element={<RedirectHandler />} />
         </Routes>
       </AnimatePresence>
