@@ -21,7 +21,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Dashboard() {
-  const { user, loading: authLoading, signOut } = useAuth();
+  const { user, session, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   
   // Dev Tool: Toggle Plan
@@ -56,7 +56,6 @@ export default function Dashboard() {
     
     const fetchLinks = async () => {
       try {
-        const { session } = await import('../utils/supabase').then(m => m.supabase.auth.getSession()).then(res => res.data);
         const headers = { 'Content-Type': 'application/json' };
         if (session?.access_token) {
           headers['Authorization'] = `Bearer ${session.access_token}`;
@@ -86,7 +85,6 @@ export default function Dashboard() {
     
     setIsShortening(true);
     try {
-      const { session } = await import('../utils/supabase').then(m => m.supabase.auth.getSession()).then(res => res.data);
       const headers = { 'Content-Type': 'application/json' };
       if (session?.access_token) {
         headers['Authorization'] = `Bearer ${session.access_token}`;

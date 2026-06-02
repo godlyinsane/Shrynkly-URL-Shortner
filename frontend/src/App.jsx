@@ -99,7 +99,7 @@ function App() {
   const [currentResult, setCurrentResult] = useState(null);
   const [showHistory, setShowHistory] = useState(false);
   const [showAuthDropdown, setShowAuthDropdown] = useState(false);
-  const { user, signInWithGoogle, signOut } = useAuth();
+  const { user, session, signInWithGoogle, signOut } = useAuth();
   const { links, addLink, removeLink, clearLinks } = useLinkStore();
   const [copiedId, setCopiedId] = useState(null);
   const [showQR, setShowQR] = useState(false);
@@ -125,7 +125,6 @@ function App() {
     setLoading(true);
 
     try {
-      const { session } = await import('./utils/supabase').then(m => m.supabase.auth.getSession()).then(res => res.data);
       const headers = { 'Content-Type': 'application/json' };
       if (session?.access_token) {
         headers['Authorization'] = `Bearer ${session.access_token}`;
