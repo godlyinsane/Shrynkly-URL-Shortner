@@ -264,7 +264,41 @@ export default {
 			}
 		}
 
-		// Handle Redirects
+		// Resolve Link API (For smooth frontend redirection without page bounce)
+		if (url.pathname.startsWith('/api/resolve/') && request.method === 'GET') {
+			const shortCode = url.pathname.split('/').pop();
+			if (!shortCode) return new Response('Bad Request', { status: 400, headers: corsHeaders });
+
+			const linkDataStr = await env.LINKS.get(shortCode);
+			if (linkDataStr) {
+				let targetUrl = '';
+				let linkData: any = null;
+				try {
+					linkData = JSON.parse(linkDataStr);
+					targetUrl = linkData.targetUrl;
+				} catch {
+					targetUrl = linkDataStr; // Legacy format
+				}
+
+				// Increment click asynchronously
+				if (linkData) {
+					linkData.clicks = (linkData.clicks || 0) + 1;
+					ctx.waitUntil(env.LINKS.put(shortCode, JSON.stringify(linkData)));
+				}
+
+				return new Response(JSON.stringify({ targetUrl }), {
+					status: 200,
+					headers: { 'Content-Type': 'application/json', ...corsHeaders },
+				});
+			}
+
+			return new Response(JSON.stringify({ error: 'Not Found' }), {
+				status: 404,
+				headers: { 'Content-Type': 'application/json', ...corsHeaders },
+			});
+		}
+
+		// Handle Direct Redirects (Fallback if accessed directly via Worker URL)
 		if (request.method === 'GET' && url.pathname !== '/' && !url.pathname.startsWith('/api')) {
 			const shortCode = url.pathname.slice(1); // Remove leading slash
 			const linkDataStr = await env.LINKS.get(shortCode);

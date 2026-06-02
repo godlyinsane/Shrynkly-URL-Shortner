@@ -16,20 +16,31 @@ import NotFound from './pages/NotFound';
 
 function RedirectHandler() {
   const { shortCode } = useParams();
+  const navigate = useNavigate();
   
   useEffect(() => {
     // If it's a known frontend route that somehow slipped through, don't redirect
     const knownRoutes = ['faq', 'pricing', 'about', 'disclaimer', 'how-it-works', 'dashboard', 'not-found'];
     if (knownRoutes.includes(shortCode)) return;
 
-    const apiUrl = import.meta.env.VITE_API_URL;
-    if (apiUrl) {
-      window.location.replace(`${apiUrl}/${shortCode}`);
-    } else {
-      // Fallback if VITE_API_URL isn't configured in frontend
-      console.error("VITE_API_URL is missing. Cannot redirect.");
-    }
-  }, [shortCode]);
+    const resolveLink = async () => {
+      const apiUrl = import.meta.env.VITE_API_URL || '';
+      try {
+        const res = await fetch(`${apiUrl}/api/resolve/${shortCode}`);
+        if (res.ok) {
+          const data = await res.json();
+          window.location.replace(data.targetUrl);
+        } else {
+          // Instantly switch to the 404 page without a page reload bounce!
+          navigate('/not-found', { replace: true });
+        }
+      } catch (err) {
+        navigate('/not-found', { replace: true });
+      }
+    };
+
+    resolveLink();
+  }, [shortCode, navigate]);
 
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center text-center">
