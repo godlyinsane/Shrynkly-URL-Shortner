@@ -139,18 +139,20 @@ export default function Dashboard() {
       if (session?.access_token) {
         headers['Authorization'] = `Bearer ${session.access_token}`;
       }
-      const apiUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api/links/${deletingLink.shortCode}` : `/api/links/${deletingLink.shortCode}`;
+      let apiUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api/links/${deletingLink.shortCode}` : `/api/links/${deletingLink.shortCode}`;
+      apiUrl = apiUrl.replace(/([^:]\/)\/+/g, "$1"); // Fix any double slashes
       
       const res = await fetch(apiUrl, { method: 'DELETE', headers });
       if (res.ok) {
         setLinks(prev => prev.filter(l => l.shortCode !== deletingLink.shortCode));
         setDeletingLink(null);
       } else {
-        alert('Failed to delete link');
+        const errorText = await res.text();
+        alert(`Failed to delete link (${res.status}): ${errorText}`);
       }
     } catch (err) {
       console.error(err);
-      alert('Network error while deleting');
+      alert(`Network error while deleting: ${err.message}`);
     } finally {
       setIsDeleting(false);
     }
