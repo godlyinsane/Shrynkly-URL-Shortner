@@ -471,7 +471,7 @@ export default function Dashboard() {
               
               <h3 className="text-xl font-medium text-white mb-2 text-center">Delete Link?</h3>
               <p className="text-sm text-gray-400 text-center mb-6 leading-relaxed">
-                Warning: This will permanently delete <strong className="text-white">{window.location.host}/{deletingLink.shortCode}</strong> from the backend database. Anyone who clicks this link will see a 404 Not Found error.
+                Warning: This will permanently delete <strong className="text-white">{window.location.host}/{deletingLink.shortCode}</strong>. Anyone who clicks this link will see a 404 Not Found error.
               </p>
               
               <div className="flex gap-3 w-full">
