@@ -288,7 +288,7 @@ export default function Dashboard() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-1">
                         <a href={`${window.location.origin}/${link.shortCode}`} target="_blank" rel="noreferrer" className="font-semibold text-white hover:text-blue-400 transition-colors">
-                          shr.ly/{link.shortCode}
+                          {window.location.host}/{link.shortCode}
                         </a>
                         <span className="text-[10px] px-2 py-0.5 rounded bg-white/10 text-gray-400">
                           {isPro ? 'Never expires' : 'Expires in 7d'}
@@ -394,7 +394,7 @@ export default function Dashboard() {
               
               <h3 className="text-xl font-medium text-white mb-2">Scan QR Code</h3>
               <p className="text-sm text-gray-400 text-center mb-8">
-                Points to <span className="text-white">shr.ly/{activeQR}</span>
+                Points to <span className="text-white">{window.location.host}/{activeQR}</span>
               </p>
               
               <div className="bg-white p-4 rounded-2xl w-full flex justify-center">
