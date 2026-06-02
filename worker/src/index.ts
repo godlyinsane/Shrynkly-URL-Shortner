@@ -31,19 +31,25 @@ export default {
 			return new Response(null, { headers: corsHeaders });
 		}
 
-		// Helper to verify JWT
-		const verifyAuth = async (req: Request, secret: string) => {
+		// Helper to verify JWT via Supabase API (bypasses ECC key verification issues)
+		const verifyAuth = async (req: Request) => {
 			const authHeader = req.headers.get('Authorization');
-			if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
+			if (!authHeader) return { userId: null, error: 'Missing Authorization header' };
+			if (!authHeader.startsWith('Bearer ')) return { userId: null, error: 'Invalid Authorization header format' };
 			
 			const token = authHeader.split(' ')[1];
 			try {
-				const isValid = await jwt.verify(token, secret);
-				if (!isValid) return null;
-				const { payload } = jwt.decode(token);
-				return payload.sub; // The user ID
-			} catch (e) {
-				return null;
+				const res = await fetch('https://ogrburxszfdgnslluxnj.supabase.co/auth/v1/user', {
+					headers: { Authorization: `Bearer ${token}` }
+				});
+				if (!res.ok) {
+					const errorText = await res.text();
+					return { userId: null, error: `Supabase API rejected token: ${errorText}` };
+				}
+				const data = await res.json();
+				return { userId: data.id, error: null }; // The user ID
+			} catch (e: any) {
+				return { userId: null, error: `Auth Fetch Error: ${e.message || 'unknown'}` };
 			}
 		};
 
@@ -85,7 +91,7 @@ export default {
 				}
 
 				// Check auth
-				const userId = await verifyAuth(request, env.SUPABASE_JWT_SECRET);
+				const { userId } = await verifyAuth(request);
 				
 				// --- Rate Limiting Logic ---
 				if (userId) {
@@ -154,9 +160,9 @@ export default {
 		// Get User Links
 		if (url.pathname === '/api/links' && request.method === 'GET') {
 			try {
-				const userId = await verifyAuth(request, env.SUPABASE_JWT_SECRET);
+				const { userId, error: authError } = await verifyAuth(request);
 				if (!userId) {
-					return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+					return new Response(JSON.stringify({ error: `Unauthorized: ${authError}` }), {
 						status: 401,
 						headers: { 'Content-Type': 'application/json', ...corsHeaders },
 					});
@@ -209,9 +215,9 @@ export default {
 				const shortCode = url.pathname.split('/').pop();
 				if (!shortCode) return new Response('Bad Request', { status: 400, headers: corsHeaders });
 
-				const userId = await verifyAuth(request, env.SUPABASE_JWT_SECRET);
+				const { userId, error: authError } = await verifyAuth(request);
 				if (!userId) {
-					return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+					return new Response(JSON.stringify({ error: `Unauthorized: ${authError}` }), {
 						status: 401,
 						headers: { 'Content-Type': 'application/json', ...corsHeaders },
 					});
