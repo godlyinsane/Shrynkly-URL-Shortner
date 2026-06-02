@@ -20,7 +20,7 @@ export default function NotFound() {
         </h1>
         
         <p className="text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-          Oops! The link you clicked doesn't exist anymore, or it might have expired. 
+          Oops! The link you clicked doesn't exist, or it might have expired. 
         </p>
         
         <Link 
