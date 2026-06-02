@@ -3,7 +3,7 @@ import { Link, ArrowRight, Check, Copy, QrCode, Zap, History, Trash2, Scissors, 
 import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { useLinkStore } from './stores/useLinkStore';
-import { Routes, Route, useLocation, Link as RouterLink, useNavigate, Navigate } from 'react-router-dom';
+import { Routes, Route, useLocation, Link as RouterLink, useNavigate, Navigate, useParams } from 'react-router-dom';
 import FAQ from './pages/FAQ';
 import Pricing from './pages/Pricing';
 import About from './pages/About';
@@ -12,6 +12,32 @@ import HowItWorks from './pages/HowItWorks';
 import Dashboard from './pages/Dashboard';
 import CookieConsent from './components/CookieConsent';
 import { useAuth } from './context/AuthContext';
+
+function RedirectHandler() {
+  const { shortCode } = useParams();
+  
+  useEffect(() => {
+    // If it's a known frontend route that somehow slipped through, don't redirect
+    const knownRoutes = ['faq', 'pricing', 'about', 'disclaimer', 'how-it-works', 'dashboard'];
+    if (knownRoutes.includes(shortCode)) return;
+
+    const apiUrl = import.meta.env.VITE_API_URL;
+    if (apiUrl) {
+      window.location.replace(`${apiUrl}/${shortCode}`);
+    } else {
+      // Fallback if VITE_API_URL isn't configured in frontend
+      console.error("VITE_API_URL is missing. Cannot redirect.");
+    }
+  }, [shortCode]);
+
+  return (
+    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center">
+      <div className="w-8 h-8 border-4 border-gray-200 border-t-black dark:border-white/10 dark:border-t-white rounded-full animate-spin mb-4" />
+      <h2 className="text-xl font-bold text-black dark:text-white">Redirecting...</h2>
+      <p className="text-gray-500 mt-2">Taking you to your destination</p>
+    </div>
+  );
+}
 
 function App() {
   const location = useLocation();
@@ -486,6 +512,7 @@ function App() {
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/:shortCode" element={<RedirectHandler />} />
         </Routes>
       </AnimatePresence>
 
