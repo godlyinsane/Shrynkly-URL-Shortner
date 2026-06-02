@@ -24,8 +24,10 @@ export default function Dashboard() {
   const { user, session, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   
-  // Dev Tool: Toggle Plan
   const [isPro, setIsPro] = useState(false);
+  const [linksUsed, setLinksUsed] = useState(0);
+  const [deletingLink, setDeletingLink] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   // Link Data State
   const [links, setLinks] = useState([]);
@@ -66,7 +68,9 @@ export default function Dashboard() {
         if (res.ok) {
           const data = await res.json();
           // Sort newest first
-          setLinks(data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)));
+          setLinks(data.links.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)));
+          setLinksUsed(data.usage || 0);
+          setIsPro(data.isPro || false);
         } else {
           console.error('Failed to fetch links');
         }
@@ -106,7 +110,11 @@ export default function Dashboard() {
           createdAt: new Date().toISOString()
         };
         setLinks(prev => [newLink, ...prev]);
+        setLinksUsed(prev => prev + 1);
         setUrl('');
+      } else if (res.status === 429) {
+        const errorData = await res.json();
+        alert(errorData.error || 'Monthly limit reached.');
       } else {
         alert('Failed to shorten URL');
       }
@@ -123,13 +131,37 @@ export default function Dashboard() {
     // Optional: add toast notification here
   };
 
+  const confirmDelete = async () => {
+    if (!deletingLink) return;
+    setIsDeleting(true);
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+      const apiUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api/links/${deletingLink.shortCode}` : `/api/links/${deletingLink.shortCode}`;
+      
+      const res = await fetch(apiUrl, { method: 'DELETE', headers });
+      if (res.ok) {
+        setLinks(prev => prev.filter(l => l.shortCode !== deletingLink.shortCode));
+        setDeletingLink(null);
+      } else {
+        alert('Failed to delete link');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Network error while deleting');
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   if (authLoading || !user) {
     return <div className="min-h-screen flex items-center justify-center bg-[#050505]"><div className="w-8 h-8 border-4 border-[#333] border-t-white rounded-full animate-spin" /></div>;
   }
 
   // Plan Limits
   const linkLimit = isPro ? 1000 : 50;
-  const linksUsed = links.length;
   const progressPercent = Math.min((linksUsed / linkLimit) * 100, 100);
   const totalClicks = links.reduce((sum, link) => sum + (link.clicks || 0), 0);
   const firstName = user.user_metadata?.full_name?.split(' ')[0] || 'Creator';
@@ -310,6 +342,9 @@ export default function Dashboard() {
                         <button onClick={() => copyToClipboard(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Copy">
                           <Copy size={16} />
                         </button>
+                        <button onClick={() => setDeletingLink(link)} className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
+                          <Trash2 size={16} />
+                        </button>
                         <button onClick={() => setActiveQR(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Show QR">
                           <QrCode size={16} />
                         </button>
@@ -410,6 +445,52 @@ export default function Dashboard() {
               >
                 Copy Link instead
               </button>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {/* Delete Confirmation Modal */}
+        {deletingLink && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={() => !isDeleting && setDeletingLink(null)}
+          >
+            <motion.div 
+              initial={{ scale: 0.95, y: 10 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 10 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[#111] border border-red-500/30 p-8 rounded-3xl shadow-2xl relative flex flex-col items-center max-w-sm w-full"
+            >
+              <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mb-6 border border-red-500/20 text-red-500">
+                <AlertCircle size={32} />
+              </div>
+              
+              <h3 className="text-xl font-medium text-white mb-2 text-center">Delete Link?</h3>
+              <p className="text-sm text-gray-400 text-center mb-6 leading-relaxed">
+                Warning: This will permanently delete <strong className="text-white">{window.location.host}/{deletingLink.shortCode}</strong> from the backend database. Anyone who clicks this link will see a 404 Not Found error.
+              </p>
+              
+              <div className="flex gap-3 w-full">
+                <button 
+                  onClick={() => setDeletingLink(null)}
+                  disabled={isDeleting}
+                  className="flex-1 bg-white/5 hover:bg-white/10 text-white rounded-xl py-3 text-sm font-medium transition-colors disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmDelete}
+                  disabled={isDeleting}
+                  className="flex-1 bg-red-600 hover:bg-red-500 text-white rounded-xl py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  {isDeleting ? <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Trash2 size={16} />}
+                  {isDeleting ? 'Deleting...' : 'Delete'}
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

@@ -18,7 +18,7 @@ function generateId(length = 6) {
 
 const corsHeaders = {
 	'Access-Control-Allow-Origin': '*',
-	'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+	'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
 	'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
@@ -86,12 +86,40 @@ export default {
 
 				// Check auth
 				const userId = await verifyAuth(request, env.SUPABASE_JWT_SECRET);
+				
+				// --- Rate Limiting Logic ---
+				if (userId) {
+					const plan = await env.LINKS.get(`plan:${userId}`);
+					if (plan !== 'pro') {
+						const date = new Date();
+						const monthKey = `usage:${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}:${userId}`;
+						const currentUsageStr = await env.LINKS.get(monthKey);
+						let currentUsage = currentUsageStr ? parseInt(currentUsageStr, 10) : 0;
+						
+						if (currentUsage >= 50) {
+							return new Response(JSON.stringify({ error: 'Monthly limit reached (50/50). Wait for the 1st of next month or upgrade to Pro.' }), {
+								status: 429,
+								headers: { 'Content-Type': 'application/json', ...corsHeaders },
+							});
+						}
+						// Increment Usage
+						await env.LINKS.put(monthKey, (currentUsage + 1).toString());
+					}
+				}
 				const createdAt = new Date().toISOString();
 				const linkData = { targetUrl: parsedUrl.toString(), createdAt, clicks: 0, userId };
 
-				// Store in KV with a 3-day expiration (259200 seconds) by default for free tier (if anonymous)
-				// If authenticated, maybe don't expire, or expire later? We'll keep it simple and omit expiration for logged in users
-				const putOptions = userId ? {} : { expirationTtl: 259200 };
+				// --- Expiration Logic ---
+				let expirationTtl: number | undefined = undefined;
+				if (!userId) {
+					expirationTtl = 259200; // 3 days for anonymous
+				} else {
+					const plan = await env.LINKS.get(`plan:${userId}`);
+					if (plan !== 'pro') {
+						expirationTtl = 604800; // 7 days for logged-in free users
+					}
+				}
+				const putOptions = expirationTtl ? { expirationTtl } : {};
 				
 				await env.LINKS.put(shortCode as string, JSON.stringify(linkData), putOptions);
 
@@ -136,9 +164,87 @@ export default {
 
 				const userLinksKey = `user_links:${userId}`;
 				const linksStr = await env.LINKS.get(userLinksKey);
-				const links = linksStr ? JSON.parse(linksStr) : [];
+				const allLinks = linksStr ? JSON.parse(linksStr) : [];
+				
+				// Filter out links that have physically expired from KV (7 days old for free tier)
+				const plan = await env.LINKS.get(`plan:${userId}`);
+				const isPro = plan === 'pro';
+				const now = new Date().getTime();
+				
+				const activeLinks = allLinks.filter((link: any) => {
+					if (isPro) return true;
+					const age = now - new Date(link.createdAt).getTime();
+					return age < 604800000; // 7 days in ms
+				});
+				
+				// If we filtered out dead links, update the KV array asynchronously so it doesn't grow forever
+				if (activeLinks.length !== allLinks.length) {
+					ctx.waitUntil(env.LINKS.put(userLinksKey, JSON.stringify(activeLinks)));
+				}
 
-				return new Response(JSON.stringify(links), {
+				// Fetch true monthly usage
+				const date = new Date();
+				const monthKey = `usage:${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}:${userId}`;
+				const usageStr = await env.LINKS.get(monthKey);
+				const usage = usageStr ? parseInt(usageStr, 10) : 0;
+
+				return new Response(JSON.stringify({
+					links: activeLinks,
+					usage,
+					isPro
+				}), {
+					headers: { 'Content-Type': 'application/json', ...corsHeaders },
+				});
+			} catch (e) {
+				return new Response(JSON.stringify({ error: 'Internal Server Error' }), {
+					status: 500,
+					headers: { 'Content-Type': 'application/json', ...corsHeaders },
+				});
+			}
+		}
+
+		// Delete User Link
+		if (url.pathname.startsWith('/api/links/') && request.method === 'DELETE') {
+			try {
+				const shortCode = url.pathname.split('/').pop();
+				if (!shortCode) return new Response('Bad Request', { status: 400, headers: corsHeaders });
+
+				const userId = await verifyAuth(request, env.SUPABASE_JWT_SECRET);
+				if (!userId) {
+					return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+						status: 401,
+						headers: { 'Content-Type': 'application/json', ...corsHeaders },
+					});
+				}
+
+				const linkDataStr = await env.LINKS.get(shortCode);
+				if (!linkDataStr) {
+					return new Response(JSON.stringify({ error: 'Not Found' }), { status: 404, headers: corsHeaders });
+				}
+
+				// Optional: Ensure the link belongs to the user
+				try {
+					const linkData = JSON.parse(linkDataStr);
+					if (linkData.userId !== userId) {
+						return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
+					}
+				} catch {
+					// Legacy link format parsing
+				}
+
+				// 1. Delete from KV
+				await env.LINKS.delete(shortCode);
+
+				// 2. Remove from user's link history array
+				const userLinksKey = `user_links:${userId}`;
+				const linksStr = await env.LINKS.get(userLinksKey);
+				if (linksStr) {
+					let userLinks = JSON.parse(linksStr);
+					userLinks = userLinks.filter((l: any) => l.shortCode !== shortCode);
+					await env.LINKS.put(userLinksKey, JSON.stringify(userLinks));
+				}
+
+				return new Response(JSON.stringify({ success: true }), {
 					headers: { 'Content-Type': 'application/json', ...corsHeaders },
 				});
 			} catch (e) {
