@@ -3,6 +3,10 @@ import jwt from '@tsndr/cloudflare-worker-jwt';
 export interface Env {
 	LINKS: KVNamespace;
 	SUPABASE_JWT_SECRET: string;
+	SUPABASE_URL: string;
+	SUPABASE_ANON_KEY: string;
+	GOOGLE_CLIENT_ID: string;
+	GOOGLE_CLIENT_SECRET: string;
 }
 
 // Very basic nanoid equivalent since nanoid is ESM only and might be tricky in pure workers sometimes, 
@@ -296,6 +300,49 @@ export default {
 				status: 404,
 				headers: { 'Content-Type': 'application/json', ...corsHeaders },
 			});
+		}
+
+		// Resolve Link API (For smooth frontend redirection without page bounce)
+		if (url.pathname.startsWith('/api/resolve/') && request.method === 'GET') {
+			// ... (existing code, keeping context clean)
+		}
+
+		// Refresh Google Token API
+		if (url.pathname === '/api/refresh-token' && request.method === 'POST') {
+			try {
+				const body: any = await request.json();
+				if (!body.refresh_token) {
+					return new Response(JSON.stringify({ error: 'Missing refresh_token' }), { status: 400, headers: corsHeaders });
+				}
+
+				if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
+					return new Response(JSON.stringify({ error: 'Server not configured with Google secrets' }), { status: 500, headers: corsHeaders });
+				}
+
+				const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body: new URLSearchParams({
+						client_id: env.GOOGLE_CLIENT_ID,
+						client_secret: env.GOOGLE_CLIENT_SECRET,
+						refresh_token: body.refresh_token,
+						grant_type: 'refresh_token',
+					}).toString(),
+				});
+
+				const data = await tokenResponse.json();
+
+				if (!tokenResponse.ok) {
+					return new Response(JSON.stringify({ error: data.error_description || 'Failed to refresh token' }), { status: tokenResponse.status, headers: corsHeaders });
+				}
+
+				return new Response(JSON.stringify({ access_token: data.access_token }), {
+					status: 200,
+					headers: { 'Content-Type': 'application/json', ...corsHeaders },
+				});
+			} catch (err) {
+				return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500, headers: corsHeaders });
+			}
 		}
 
 		// Handle Direct Redirects (Fallback if accessed directly via Worker URL)
