@@ -10,6 +10,7 @@ import {
   Lock,
   ArrowUpRight,
   Copy,
+  Check,
   QrCode,
   Edit2,
   Trash2,
