@@ -307,8 +307,10 @@ function App() {
                 <div className="grid-overlay" />
         {/* Hero Section */}
         <section className="w-full max-w-4xl mx-auto px-4 text-center z-10 flex flex-col items-center">
-            <h1 className="text-[2.75rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-6 leading-[1.05] text-black dark:text-white max-w-5xl text-balance mx-auto">
-              Long URLs were a mistake. <span className="whitespace-nowrap"><strong>Shrynkly</strong> fixes that.</span>
+            <h1 className="text-[2.75rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter mb-6 leading-[1.05] text-black dark:text-white max-w-5xl mx-auto">
+              Long URLs <br />
+              were a mistake. <br />
+              <span className="whitespace-nowrap"><strong>Shrynkly</strong> fixes that.</span>
             </h1>
             
             <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
