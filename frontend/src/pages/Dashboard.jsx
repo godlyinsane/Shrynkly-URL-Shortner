@@ -29,7 +29,6 @@ export default function Dashboard() {
   
   const [isPro, setIsPro] = useState(false);
   const [linksUsed, setLinksUsed] = useState(0);
-  const [linksUsed, setLinksUsed] = useState(0);
 
   // Link Data State
   const [links, setLinks] = useState([]);
