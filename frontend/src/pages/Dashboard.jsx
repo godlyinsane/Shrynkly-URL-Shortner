@@ -268,7 +268,7 @@ export default function Dashboard() {
                 <Activity size={16} className="text-gray-600 group-hover:text-green-400 transition-colors" />
               </div>
               <div>
-                <p className="text-4xl font-bold">{linksUsed}</p>
+                <p className="text-4xl font-bold">{links.length}</p>
                 <p className="text-xs text-gray-500 mt-2">Shortened via Shrynkly</p>
               </div>
             </motion.div>
