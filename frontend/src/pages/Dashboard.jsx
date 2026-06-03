@@ -282,7 +282,7 @@ export default function Dashboard() {
           </div>
 
           {/* Plan Usage Card (Span 1) */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="lg:col-span-1 bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col justify-between">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="lg:col-span-1 bg-[#111111] border border-white/10 hover:border-white/20 transition-colors rounded-3xl p-6 flex flex-col justify-between group">
             <div className="flex justify-between items-start mb-6">
               <div>
                 <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase mb-1">{isPro ? 'Pro Plan' : 'Free Plan'}</h3>
@@ -316,7 +316,7 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           
           {/* Recent Links List (Span 3) */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="lg:col-span-3 bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col min-h-[400px]">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="lg:col-span-3 bg-[#111111] border border-white/10 hover:border-white/20 transition-colors rounded-3xl p-6 flex flex-col min-h-[400px] group">
             <div className="flex justify-between items-center mb-6">
               <div>
                 <h3 className="font-medium text-white text-lg">Recent links</h3>
@@ -392,8 +392,8 @@ export default function Dashboard() {
             </div>
           </motion.div>
 
-          {/* Plan Details Card (Span 1) */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="lg:col-span-1 bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col">
+          {/* Plan Features Box (Span 1) */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="lg:col-span-1 bg-[#111111] border border-white/10 hover:border-white/20 transition-colors rounded-3xl p-6 flex flex-col justify-between group">
             <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase mb-1">Your Plan</h3>
             <p className="text-2xl font-medium text-white mb-6">{isPro ? 'Pro' : 'Free'} <span className="text-sm text-gray-500 font-normal">{isPro ? '/ month' : 'forever'}</span></p>
             
