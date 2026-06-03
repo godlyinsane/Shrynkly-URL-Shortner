@@ -272,6 +272,86 @@ export default {
 			}
 		}
 
+		// Edit User Link (Pro Only)
+		if (url.pathname.startsWith('/api/links/') && request.method === 'PUT') {
+			try {
+				const shortCode = url.pathname.split('/').pop();
+				if (!shortCode) return new Response('Bad Request', { status: 400, headers: corsHeaders });
+
+				const { userId, error: authError } = await verifyAuth(request);
+				if (!userId) {
+					return new Response(JSON.stringify({ error: `Unauthorized: ${authError}` }), {
+						status: 401,
+						headers: { 'Content-Type': 'application/json', ...corsHeaders },
+					});
+				}
+
+				// Check if user is Pro
+				const plan = await env.LINKS.get(`plan:${userId}`);
+				if (plan !== 'pro') {
+					return new Response(JSON.stringify({ error: 'Editing links requires a Pro plan' }), {
+						status: 403,
+						headers: { 'Content-Type': 'application/json', ...corsHeaders },
+					});
+				}
+
+				const { targetUrl } = await request.json<{ targetUrl: string }>();
+				if (!targetUrl) {
+					return new Response(JSON.stringify({ error: 'Target URL is required' }), { status: 400, headers: corsHeaders });
+				}
+				
+				// Validate new URL
+				let parsedUrl;
+				try {
+					parsedUrl = new URL(targetUrl);
+					if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') throw new Error('Invalid protocol');
+				} catch {
+					return new Response(JSON.stringify({ error: 'Invalid URL' }), { status: 400, headers: corsHeaders });
+				}
+
+				const linkDataStr = await env.LINKS.get(shortCode);
+				if (!linkDataStr) {
+					return new Response(JSON.stringify({ error: 'Not Found' }), { status: 404, headers: corsHeaders });
+				}
+
+				let linkData;
+				try {
+					linkData = JSON.parse(linkDataStr);
+					if (linkData.userId !== userId) {
+						return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
+					}
+				} catch {
+					return new Response(JSON.stringify({ error: 'Legacy links cannot be edited' }), { status: 400, headers: corsHeaders });
+				}
+
+				// 1. Update in KV
+				linkData.targetUrl = parsedUrl.toString();
+				// Since Pro never expires, we don't need expirationTtl on PUT.
+				await env.LINKS.put(shortCode, JSON.stringify(linkData));
+
+				// 2. Update in user's link history array
+				const userLinksKey = `user_links:${userId}`;
+				const linksStr = await env.LINKS.get(userLinksKey);
+				if (linksStr) {
+					let userLinks = JSON.parse(linksStr);
+					const index = userLinks.findIndex((l: any) => l.shortCode === shortCode);
+					if (index !== -1) {
+						userLinks[index].targetUrl = parsedUrl.toString();
+						await env.LINKS.put(userLinksKey, JSON.stringify(userLinks));
+					}
+				}
+
+				return new Response(JSON.stringify({ success: true, targetUrl: parsedUrl.toString() }), {
+					headers: { 'Content-Type': 'application/json', ...corsHeaders },
+				});
+			} catch (e) {
+				return new Response(JSON.stringify({ error: 'Internal Server Error' }), {
+					status: 500,
+					headers: { 'Content-Type': 'application/json', ...corsHeaders },
+				});
+			}
+		}
+
 		// Resolve Link API (For smooth frontend redirection without page bounce)
 		if (url.pathname.startsWith('/api/resolve/') && request.method === 'GET') {
 			const shortCode = url.pathname.split('/').pop();

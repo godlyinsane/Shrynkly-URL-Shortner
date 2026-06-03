@@ -36,6 +36,7 @@ export default function Dashboard() {
 
   // Shortening State
   const [url, setUrl] = useState('');
+  const [customAlias, setCustomAlias] = useState('');
   const [isShortening, setIsShortening] = useState(false);
 
   // QR Modal State
@@ -46,6 +47,7 @@ export default function Dashboard() {
 
   // Modal State
   const [confirmConfig, setConfirmConfig] = useState({ isOpen: false });
+  const [editModalConfig, setEditModalConfig] = useState({ isOpen: false, shortCode: '', targetUrl: '', loading: false });
 
   // Scroll to top on mount
   useEffect(() => {
@@ -119,7 +121,10 @@ export default function Dashboard() {
       const res = await fetch(apiUrl, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ url: url.trim() })
+        body: JSON.stringify({ 
+          url: url.trim(),
+          ...(isPro && customAlias.trim() ? { alias: customAlias.trim() } : {})
+        })
       });
       
       if (res.ok) {
@@ -133,6 +138,7 @@ export default function Dashboard() {
         setLinks(prev => [newLink, ...prev]);
         setLinksUsed(prev => prev + 1);
         setUrl('');
+        setCustomAlias('');
       } else if (res.status === 429) {
         const errorData = await res.json();
         alert(errorData.error || 'Monthly limit reached.');
@@ -144,6 +150,40 @@ export default function Dashboard() {
       alert('Network error');
     } finally {
       setIsShortening(false);
+    }
+  };
+
+  const handleEditSubmit = async (e) => {
+    e.preventDefault();
+    if (!editModalConfig.targetUrl.trim()) return;
+    
+    setEditModalConfig(prev => ({ ...prev, loading: true }));
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+      
+      const apiUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api/links/${editModalConfig.shortCode}` : `/api/links/${editModalConfig.shortCode}`;
+      const res = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ targetUrl: editModalConfig.targetUrl.trim() })
+      });
+      
+      if (res.ok) {
+        const data = await res.json();
+        setLinks(prev => prev.map(l => l.shortCode === editModalConfig.shortCode ? { ...l, targetUrl: data.targetUrl } : l));
+        setEditModalConfig({ isOpen: false, shortCode: '', targetUrl: '', loading: false });
+      } else {
+        const errorData = await res.json();
+        alert(errorData.error || 'Failed to edit URL');
+        setEditModalConfig(prev => ({ ...prev, loading: false }));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Network error');
+      setEditModalConfig(prev => ({ ...prev, loading: false }));
     }
   };
 
@@ -218,35 +258,75 @@ export default function Dashboard() {
             <div className="flex items-center gap-3 text-lg font-medium text-gray-400">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
               Welcome back, {firstName}
+              {isPro && (
+                <span className="text-[10px] bg-gradient-to-r from-[#FFD700] to-[#FDB931] text-black font-bold px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(255,215,0,0.3)] ml-2 tracking-wide">
+                  PRO
+                </span>
+              )}
             </div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
               Shrynk a new <span className="text-blue-500">URL</span>
             </h1>
             <p className="text-gray-400 text-sm md:text-base">
-              Paste any long link below. {isPro ? 'Pro plan links never expire' : 'Free plan links expire in 7 days'} and include click tracking + a static QR code.
+              Paste any long link below. {isPro ? 'Pro plan links expire in 1 year' : 'Free plan links expire in 7 days'} and include click tracking + a static QR code.
             </p>
 
-            <form onSubmit={handleShorten} className="mt-8 flex items-center bg-[#1a1a1a] border border-white/10 rounded-full p-2 focus-within:border-white/30 focus-within:ring-4 focus-within:ring-white/5 transition-all">
-              <div className="pl-4 pr-2 text-gray-500">
-                <LinkIcon size={18} />
-              </div>
-              <input
-                type="text"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://example.com/your-very-long-url-here"
-                className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-gray-600 text-sm md:text-base"
-              />
-              <button 
-                type="submit"
-                disabled={isShortening}
-                className="bg-white text-black px-6 py-2.5 rounded-full font-semibold text-sm hover:scale-105 transition-transform disabled:opacity-70 disabled:hover:scale-100 flex items-center gap-2"
-              >
-                {isShortening ? 'Shrynking...' : (
-                  <>Shrynk it <ArrowUpRight size={16} /></>
+            <form onSubmit={handleShorten} className="mt-8 flex flex-col gap-4">
+              
+              {/* Main URL Input Pill */}
+              <div className="flex items-center bg-[#1a1a1a] border border-white/10 rounded-full p-2 focus-within:border-white/30 focus-within:ring-4 focus-within:ring-white/5 transition-all">
+                <div className="pl-4 pr-2 text-gray-500">
+                  <LinkIcon size={18} />
+                </div>
+                <input
+                  type="text"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                  placeholder="https://example.com/your-very-long-url-here"
+                  className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-gray-600 text-sm md:text-base py-2 min-w-0"
+                />
+                {!isPro && (
+                  <button 
+                    type="submit"
+                    disabled={isShortening}
+                    className="bg-white text-black px-6 py-2.5 rounded-full font-semibold text-sm hover:scale-105 transition-transform disabled:opacity-70 disabled:hover:scale-100 flex items-center justify-center gap-2"
+                  >
+                    {isShortening ? 'Shrynking...' : (
+                      <>Shrynk it <ArrowUpRight size={16} /></>
+                    )}
+                  </button>
                 )}
-              </button>
+              </div>
+              
+              {/* Custom Alias & Submit Button (Pro Only) */}
+              {isPro && (
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <div className="flex items-center flex-1 bg-[#1a1a1a] border border-white/10 rounded-full p-2 focus-within:border-white/30 focus-within:ring-4 focus-within:ring-white/5 transition-all">
+                    <div className="pl-4 pr-2 text-gray-500 flex items-center">
+                      <span className="text-sm font-medium">shrynkly.com/</span>
+                    </div>
+                    <input
+                      type="text"
+                      value={customAlias}
+                      onChange={(e) => setCustomAlias(e.target.value.replace(/[^a-zA-Z0-9-_]/g, ''))}
+                      placeholder="custom-alias"
+                      className="flex-1 bg-transparent border-none outline-none text-white placeholder:text-gray-600 text-sm md:text-base py-2 min-w-0"
+                    />
+                  </div>
+                  
+                  <button 
+                    type="submit"
+                    disabled={isShortening}
+                    className="bg-white text-black px-8 py-3 rounded-full font-semibold text-sm hover:scale-105 transition-transform disabled:opacity-70 disabled:hover:scale-100 flex items-center justify-center gap-2 sm:w-auto w-full"
+                  >
+                    {isShortening ? 'Shrynking...' : (
+                      <>Shrynk it <ArrowUpRight size={16} /></>
+                    )}
+                  </button>
+                </div>
+              )}
+
             </form>
           </div>
         </motion.div>
@@ -284,7 +364,7 @@ export default function Dashboard() {
                 <Clock size={16} className="text-gray-600 group-hover:text-purple-400 transition-colors" />
               </div>
               <div>
-                <p className="text-4xl font-bold">{isPro ? '∞' : '7d'}</p>
+                <p className="text-4xl font-bold">{isPro ? '1y' : '7d'}</p>
                 <p className="text-xs text-gray-500 mt-2">Before expiration</p>
               </div>
             </motion.div>
@@ -297,9 +377,11 @@ export default function Dashboard() {
                 <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase mb-1">{isPro ? 'Pro Plan' : 'Free Plan'}</h3>
                 <p className="text-sm font-medium text-white">Monthly usage</p>
               </div>
-              <button onClick={() => navigate('/pricing')} className="text-xs flex items-center gap-1 text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 px-2 py-1 rounded-md transition-colors">
-                <ArrowUpRight size={12} /> Upgrade
-              </button>
+              {!isPro && (
+                <button onClick={() => navigate('/pricing')} className="text-xs flex items-center gap-1 text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 px-2 py-1 rounded-md transition-colors">
+                  <ArrowUpRight size={12} /> Upgrade
+                </button>
+              )}
             </div>
             
             <div>
@@ -375,6 +457,15 @@ export default function Dashboard() {
                         <button onClick={() => copyToClipboard(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Copy">
                           <Copy size={16} />
                         </button>
+                        {isPro && (
+                          <button 
+                            onClick={() => setEditModalConfig({ isOpen: true, shortCode: link.shortCode, targetUrl: link.targetUrl, loading: false })} 
+                            className="p-2 text-gray-400 hover:text-blue-400 hover:bg-blue-400/10 rounded-lg transition-colors" 
+                            title="Edit URL"
+                          >
+                            <Edit2 size={16} />
+                          </button>
+                        )}
                         <button onClick={() => openDeleteModal(link)} className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
                           <Trash2 size={16} />
                         </button>
@@ -415,26 +506,25 @@ export default function Dashboard() {
             <p className="text-2xl font-medium text-white mb-6">{isPro ? 'Pro' : 'Free'} <span className="text-sm text-gray-500 font-normal">{isPro ? '/ month' : 'forever'}</span></p>
             
             <ul className="space-y-3 flex-1 mb-8">
-              <li className="flex items-center gap-2 text-sm text-gray-300">
-                <span className="text-green-500">✓</span> {isPro ? '1,000' : '50'} links per month
-              </li>
-              <li className="flex items-center gap-2 text-sm text-gray-300">
-                <span className="text-green-500">✓</span> Links {isPro ? 'never expire' : 'expire in 7 days'}
-              </li>
-              <li className="flex items-center gap-2 text-sm text-gray-300">
-                <span className="text-green-500">✓</span> {isPro ? 'Deep analytics' : 'Basic click tracking'}
-              </li>
-              <li className="flex items-center gap-2 text-sm text-gray-300">
-                <span className="text-green-500">✓</span> Static QR codes
-              </li>
-              {!isPro && (
+              {isPro ? (
                 <>
-                  <li className="flex items-center gap-2 text-sm text-gray-600">
-                    <span className="text-gray-700">✕</span> Custom domains
-                  </li>
-                  <li className="flex items-center gap-2 text-sm text-gray-600">
-                    <span className="text-gray-700">✕</span> API Access
-                  </li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> 1,000 links / mo</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> Custom link expiration</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> Deep analytics (clicks, location, referrers)</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> Dynamic (editable) QR codes</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> Bulk shortening</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> Edit destination URL after creation</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> Password-protected links</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-blue-500">✓</span> Priority support</li>
+                </>
+              ) : (
+                <>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-green-500">✓</span> 50 links per month</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-green-500">✓</span> Links expire in 7 days</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-green-500">✓</span> Basic click tracking</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-300"><span className="text-green-500">✓</span> Static QR codes</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-600"><span className="text-gray-700">✕</span> Custom domains</li>
+                  <li className="flex items-center gap-2 text-sm text-gray-600"><span className="text-gray-700">✕</span> API Access</li>
                 </>
               )}
             </ul>
@@ -448,6 +538,15 @@ export default function Dashboard() {
 
         </div>
       </main>
+
+      {/* Dev Toggle for testing */}
+      <button 
+        onClick={() => setIsPro(!isPro)}
+        className="fixed bottom-4 right-4 bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg z-50 flex items-center gap-2 transition-colors border border-white/20"
+      >
+        Toggle Pro (Dev)
+        <span className={`w-2 h-2 rounded-full ${isPro ? 'bg-green-400' : 'bg-red-400'}`}></span>
+      </button>
 
       {/* QR Code Modal Overlay */}
       <AnimatePresence>
@@ -500,6 +599,65 @@ export default function Dashboard() {
         )}
       </AnimatePresence>
       
+      {/* Edit URL Modal Overlay */}
+      <AnimatePresence>
+        {editModalConfig.isOpen && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={() => setEditModalConfig({ isOpen: false, shortCode: '', targetUrl: '', loading: false })}
+          >
+            <motion.div 
+              initial={{ scale: 0.95, y: 10 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 10 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[#111] border border-white/10 p-8 rounded-3xl shadow-2xl relative flex flex-col w-full max-w-md"
+            >
+              <button 
+                onClick={() => setEditModalConfig({ isOpen: false, shortCode: '', targetUrl: '', loading: false })}
+                className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors"
+              >
+                <X size={20} />
+              </button>
+              
+              <div className="flex items-center gap-3 mb-6 text-xl font-medium text-white">
+                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center border border-blue-500/20">
+                  <Edit2 size={18} className="text-blue-400" />
+                </div>
+                Edit Destination URL
+              </div>
+              
+              <form onSubmit={handleEditSubmit} className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-400 mb-2">
+                    Short Link: <span className="text-white ml-1">{window.location.host}/{editModalConfig.shortCode}</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={editModalConfig.targetUrl}
+                    onChange={(e) => setEditModalConfig(prev => ({ ...prev, targetUrl: e.target.value }))}
+                    placeholder="https://new-destination.com"
+                    className="w-full bg-[#1a1a1a] border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                    required
+                  />
+                </div>
+                
+                <button 
+                  type="submit"
+                  disabled={editModalConfig.loading}
+                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 rounded-xl transition-colors disabled:opacity-70 flex items-center justify-center gap-2"
+                >
+                  {editModalConfig.loading ? 'Saving...' : 'Save Changes'}
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Toast Notification */}
       <AnimatePresence>
         {copiedId && (
