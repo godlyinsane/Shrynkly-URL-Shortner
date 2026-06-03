@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { QRCodeSVG } from 'qrcode.react';
 import { fetchLinksFromDrive } from '../utils/googleDrive';
+import ConfirmModal from '../components/ConfirmModal';
 import { 
   Link as LinkIcon, 
   BarChart3, 
@@ -44,6 +45,9 @@ export default function Dashboard() {
 
   // Copy State
   const [copiedId, setCopiedId] = useState(null);
+
+  // Modal State
+  const [confirmConfig, setConfirmConfig] = useState({ isOpen: false });
 
   // Scroll to top on mount
   useEffect(() => {
@@ -372,12 +376,18 @@ export default function Dashboard() {
                         </button>
                         <a 
                           href={`${window.location.origin}/${link.shortCode}`} 
-                          target="_blank" 
-                          rel="noreferrer" 
                           onClick={(e) => {
-                            if (!window.confirm("This will redirect you to the shortened link in a new tab. Are you sure you want to continue?")) {
-                              e.preventDefault();
-                            }
+                            e.preventDefault();
+                            setConfirmConfig({
+                              isOpen: true,
+                              title: 'Open External Link',
+                              message: 'This will redirect you to the shortened link in a new tab. Are you sure you want to continue?',
+                              confirmText: 'Open Link',
+                              isDestructive: false,
+                              onConfirm: () => {
+                                window.open(`${window.location.origin}/${link.shortCode}`, '_blank');
+                              }
+                            });
                           }}
                           className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" 
                           title="Open"
@@ -542,6 +552,18 @@ export default function Dashboard() {
             Link copied!
           </motion.div>
         )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        <ConfirmModal 
+          isOpen={confirmConfig.isOpen}
+          title={confirmConfig.title}
+          message={confirmConfig.message}
+          confirmText={confirmConfig.confirmText}
+          isDestructive={confirmConfig.isDestructive}
+          onConfirm={confirmConfig.onConfirm}
+          onClose={() => setConfirmConfig({ isOpen: false })}
+        />
       </AnimatePresence>
 
     </div>

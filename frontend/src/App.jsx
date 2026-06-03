@@ -11,6 +11,7 @@ import Disclaimer from './pages/Disclaimer';
 import HowItWorks from './pages/HowItWorks';
 import Dashboard from './pages/Dashboard';
 import CookieConsent from './components/CookieConsent';
+import ConfirmModal from './components/ConfirmModal';
 import { useAuth } from './context/AuthContext';
 import NotFound from './pages/NotFound';
 import { backupLinkToDrive } from './utils/googleDrive';
@@ -116,6 +117,7 @@ function App() {
   const { links, addLink, removeLink, clearLinks } = useLinkStore();
   const [copiedId, setCopiedId] = useState(null);
   const [showQR, setShowQR] = useState(false);
+  const [confirmConfig, setConfirmConfig] = useState({ isOpen: false });
 
   const handleShorten = async (e) => {
     e.preventDefault();
@@ -255,11 +257,18 @@ function App() {
                       Dashboard
                     </button>
                     <button                        onClick={() => {
-                          if (window.confirm("Are you sure you want to sign out?")) {
-                            signOut();
-                            setShowAuthDropdown(false);
-                            navigate('/');
-                          }
+                          setConfirmConfig({
+                            isOpen: true,
+                            title: 'Sign Out',
+                            message: 'Are you sure you want to sign out?',
+                            confirmText: 'Sign Out',
+                            isDestructive: true,
+                            onConfirm: () => {
+                              signOut();
+                              setShowAuthDropdown(false);
+                              navigate('/');
+                            }
+                          });
                         }}
                       className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                     >
@@ -635,12 +644,18 @@ function App() {
                       <div key={link.id} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-white/10 rounded-2xl p-4 group">
                         <a 
                           href={link.shortUrl} 
-                          target="_blank" 
-                          rel="noreferrer" 
                           onClick={(e) => {
-                            if (!window.confirm("This will redirect you to the shortened link in a new tab. Are you sure you want to continue?")) {
-                              e.preventDefault();
-                            }
+                            e.preventDefault();
+                            setConfirmConfig({
+                              isOpen: true,
+                              title: 'Open External Link',
+                              message: 'This will redirect you to the shortened link in a new tab. Are you sure you want to continue?',
+                              confirmText: 'Open Link',
+                              isDestructive: false,
+                              onConfirm: () => {
+                                window.open(link.shortUrl, '_blank');
+                              }
+                            });
                           }}
                           className="text-base font-bold text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 transition-colors truncate block mb-1"
                         >
@@ -687,7 +702,21 @@ function App() {
         )}
       </AnimatePresence>
 
+      </AnimatePresence>
+
       <CookieConsent />
+      
+      <AnimatePresence>
+        <ConfirmModal 
+          isOpen={confirmConfig.isOpen}
+          title={confirmConfig.title}
+          message={confirmConfig.message}
+          confirmText={confirmConfig.confirmText}
+          isDestructive={confirmConfig.isDestructive}
+          onConfirm={confirmConfig.onConfirm}
+          onClose={() => setConfirmConfig({ isOpen: false })}
+        />
+      </AnimatePresence>
     </div>
   );
 }
