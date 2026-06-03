@@ -166,7 +166,7 @@ function App() {
       // Backup to Google Drive if user has a provider token
       if (session?.provider_token) {
         // Fire and forget, don't await so we don't block the UI
-        backupLinkToDrive(session.provider_token, {
+        backupLinkToDrive(session, {
           shortCode: data.shortCode,
           originalUrl: url,
           date: new Date().toISOString()

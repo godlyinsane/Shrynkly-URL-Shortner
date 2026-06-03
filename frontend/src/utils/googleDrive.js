@@ -111,20 +111,61 @@ export async function appendCSVRow(accessToken, fileId, linkData) {
 }
 
 /**
- * Convenience function to handle the entire backup flow.
+ * Refreshes the Google Access Token using the Cloudflare Worker.
  */
-export async function backupLinkToDrive(accessToken, linkData) {
-  try {
-    let fileId = await findCSVFile(accessToken);
+export async function refreshGoogleToken(refreshToken) {
+  const apiUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api/refresh-token` : '/api/refresh-token';
+  const response = await fetch(apiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: refreshToken })
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to refresh Google token');
+  }
+
+  const data = await response.json();
+  return data.access_token;
+}
+
+/**
+ * Convenience function to handle the entire backup flow.
+ * Now supports automatic background token refreshing!
+ */
+export async function backupLinkToDrive(session, linkData) {
+  let accessToken = session.provider_token;
+  
+  const attemptBackup = async (token) => {
+    let fileId = await findCSVFile(token);
     if (!fileId) {
-      fileId = await createCSVFile(accessToken);
+      fileId = await createCSVFile(token);
     }
-    await appendCSVRow(accessToken, fileId, linkData);
+    await appendCSVRow(token, fileId, linkData);
+  };
+
+  try {
+    await attemptBackup(accessToken);
     console.log('Successfully backed up to Google Drive CSV.');
     return true;
   } catch (error) {
-    console.error('Google Drive Backup Error:', error);
-    return false;
+    // If we get a 401 Unauthorized, the token probably expired
+    if (session.provider_refresh_token && (error.message.includes('401') || error.message.toLowerCase().includes('failed'))) {
+      console.log('Google Drive Token expired, attempting silent refresh...');
+      try {
+        const freshToken = await refreshGoogleToken(session.provider_refresh_token);
+        console.log('Got fresh token, retrying backup...');
+        await attemptBackup(freshToken);
+        console.log('Successfully backed up to Google Drive CSV after refresh.');
+        return true;
+      } catch (refreshErr) {
+        console.error('Silent refresh failed:', refreshErr);
+        return false;
+      }
+    } else {
+      console.error('Google Drive Backup Error:', error);
+      return false;
+    }
   }
 }
 
