@@ -254,12 +254,13 @@ function App() {
                     >
                       Dashboard
                     </button>
-                    <button 
-                      onClick={() => {
-                        signOut();
-                        setShowAuthDropdown(false);
-                        navigate('/');
-                      }}
+                    <button                        onClick={() => {
+                          if (window.confirm("Are you sure you want to sign out?")) {
+                            signOut();
+                            setShowAuthDropdown(false);
+                            navigate('/');
+                          }
+                        }}
                       className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors"
                     >
                       Sign out
@@ -630,7 +631,17 @@ function App() {
                     </div>
                     {links.map((link) => (
                       <div key={link.id} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-white/10 rounded-2xl p-4 group">
-                        <a href={link.shortUrl} target="_blank" rel="noreferrer" className="text-base font-bold text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 transition-colors truncate block mb-1">
+                        <a 
+                          href={link.shortUrl} 
+                          target="_blank" 
+                          rel="noreferrer" 
+                          onClick={(e) => {
+                            if (!window.confirm("This will redirect you to the shortened link in a new tab. Are you sure you want to continue?")) {
+                              e.preventDefault();
+                            }
+                          }}
+                          className="text-base font-bold text-black dark:text-white hover:text-gray-600 dark:hover:text-gray-300 transition-colors truncate block mb-1"
+                        >
                           {link.shortUrl.replace(/^https?:\/\//, '')}
                         </a>
                         <p className="text-xs text-gray-500 dark:text-gray-400 truncate mb-3">{link.originalUrl}</p>
@@ -639,7 +650,7 @@ function App() {
                             onClick={() => copyToClipboard(link.shortUrl, link.id)}
                             className="flex-1 py-1.5 rounded-lg bg-white dark:bg-[#222] border border-gray-200 dark:border-white/10 text-sm font-semibold flex items-center justify-center gap-1 hover:border-black dark:hover:border-white transition-colors text-black dark:text-white"
                           >
-                            {copiedId === link.id ? <Check size={14} className="text-green-500"/> : <Copy size={14} />} Copy
+                            {copiedId === link.id ? <><Check size={14} className="text-green-500"/> Copied!</> : <><Copy size={14} /> Copy</>}
                           </button>
                           <button
                             onClick={() => removeLink(link.id)}

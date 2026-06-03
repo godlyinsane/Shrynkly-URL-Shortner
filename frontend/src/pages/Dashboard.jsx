@@ -41,6 +41,9 @@ export default function Dashboard() {
   // QR Modal State
   const [activeQR, setActiveQR] = useState(null);
 
+  // Copy State
+  const [copiedId, setCopiedId] = useState(null);
+
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -143,7 +146,8 @@ export default function Dashboard() {
 
   const copyToClipboard = (shortCode) => {
     navigator.clipboard.writeText(`${window.location.origin}/${shortCode}`);
-    // Optional: add toast notification here
+    setCopiedId(shortCode);
+    setTimeout(() => setCopiedId(null), 2000);
   };
 
   const confirmDelete = async () => {
@@ -357,7 +361,7 @@ export default function Dashboard() {
                       
                       <div className="flex items-center gap-1">
                         <button onClick={() => copyToClipboard(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Copy">
-                          <Copy size={16} />
+                          {copiedId === link.shortCode ? <Check size={16} className="text-green-500" /> : <Copy size={16} />}
                         </button>
                         <button onClick={() => setDeletingLink(link)} className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
                           <Trash2 size={16} />
@@ -365,7 +369,18 @@ export default function Dashboard() {
                         <button onClick={() => setActiveQR(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Show QR">
                           <QrCode size={16} />
                         </button>
-                        <a href={`${window.location.origin}/${link.shortCode}`} target="_blank" rel="noreferrer" className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Open">
+                        <a 
+                          href={`${window.location.origin}/${link.shortCode}`} 
+                          target="_blank" 
+                          rel="noreferrer" 
+                          onClick={(e) => {
+                            if (!window.confirm("This will redirect you to the shortened link in a new tab. Are you sure you want to continue?")) {
+                              e.preventDefault();
+                            }
+                          }}
+                          className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" 
+                          title="Open"
+                        >
                           <ArrowUpRight size={16} />
                         </a>
                       </div>
