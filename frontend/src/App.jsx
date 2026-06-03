@@ -316,16 +316,25 @@ function App() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 w-full">
-              <button onClick={() => document.getElementById('urlInput').focus()} className="btn-white w-full sm:w-auto">
-                Get Started <ArrowRight size={16} />
-              </button>
-              <a href="#features" className="btn-white w-full sm:w-auto">
-                Explore Features
-              </a>
+              {user ? (
+                <button onClick={() => navigate('/dashboard')} className="btn-white w-full sm:w-auto px-8">
+                  Open Dashboard <ArrowRight size={16} />
+                </button>
+              ) : (
+                <>
+                  <button onClick={() => document.getElementById('urlInput').focus()} className="btn-white w-full sm:w-auto">
+                    Get Started <ArrowRight size={16} />
+                  </button>
+                  <a href="#features" className="btn-white w-full sm:w-auto">
+                    Explore Features
+                  </a>
+                </>
+              )}
             </div>
 
             {/* Shortener Box */}
-            <div className="w-full max-w-2xl bg-white dark:bg-[#111111] border border-gray-200 dark:border-white/10 rounded-3xl sm:rounded-full p-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative z-20 transition-all duration-500 hover:shadow-xl hover:border-gray-400 dark:hover:border-white/30 focus-within:ring-4 focus-within:ring-black/5 dark:focus-within:ring-white/10 focus-within:border-black dark:focus-within:border-white">
+            {!user && (
+              <div className="w-full max-w-2xl bg-white dark:bg-[#111111] border border-gray-200 dark:border-white/10 rounded-3xl sm:rounded-full p-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative z-20 transition-all duration-500 hover:shadow-xl hover:border-gray-400 dark:hover:border-white/30 focus-within:ring-4 focus-within:ring-black/5 dark:focus-within:ring-white/10 focus-within:border-black dark:focus-within:border-white">
               <form onSubmit={handleShorten} className="flex flex-col sm:flex-row gap-2">
                 <input
                   id="urlInput"
@@ -348,9 +357,10 @@ function App() {
                 </button>
               </form>
             </div>
+            )}
           </section>
           <AnimatePresence>
-            {error && (
+            {!user && error && (
               <motion.p 
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
@@ -363,7 +373,7 @@ function App() {
           </AnimatePresence>
           
           <AnimatePresence>
-            {currentResult && (
+            {!user && currentResult && (
               <motion.div
                 initial={{ opacity: 0, y: -10, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
