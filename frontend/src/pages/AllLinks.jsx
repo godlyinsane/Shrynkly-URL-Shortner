@@ -90,7 +90,7 @@ export default function AllLinks() {
     setConfirmConfig({
       isOpen: true,
       title: 'Delete Link',
-      message: `Are you sure you want to delete the shortened URL for ${link.targetUrl}? This action will permanently break the link for anyone who clicks it.`,
+      message: 'Are you sure you want to delete this shortened URL? This action will permanently break the link for anyone who clicks it.',
       confirmText: 'Delete Link',
       isDestructive: true,
       onConfirm: () => confirmDelete(link)

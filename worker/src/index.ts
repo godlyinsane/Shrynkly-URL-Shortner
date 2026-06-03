@@ -248,13 +248,17 @@ export default {
 				// 1. Delete from KV
 				await env.LINKS.delete(shortCode);
 
-				// 2. Remove from user's link history array
+				// 2. Mark as deleted in user's link history array
 				const userLinksKey = `user_links:${userId}`;
 				const linksStr = await env.LINKS.get(userLinksKey);
 				if (linksStr) {
 					let userLinks = JSON.parse(linksStr);
-					userLinks = userLinks.filter((l: any) => l.shortCode !== shortCode);
-					await env.LINKS.put(userLinksKey, JSON.stringify(userLinks));
+					const index = userLinks.findIndex((l: any) => l.shortCode === shortCode);
+					if (index !== -1) {
+						userLinks[index].deleted = true;
+						userLinks[index].deletedAt = new Date().toISOString();
+						await env.LINKS.put(userLinksKey, JSON.stringify(userLinks));
+					}
 				}
 
 				return new Response(JSON.stringify({ success: true }), {
