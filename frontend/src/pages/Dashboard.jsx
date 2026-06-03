@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { QRCodeSVG } from 'qrcode.react';
+import { fetchLinksFromDrive } from '../utils/googleDrive';
 import { 
   Link as LinkIcon, 
   BarChart3, 
@@ -57,6 +58,7 @@ export default function Dashboard() {
     if (!user) return;
     
     const fetchLinks = async () => {
+      let fetchedLinks = [];
       try {
         const headers = { 'Content-Type': 'application/json' };
         if (session?.access_token) {
@@ -67,21 +69,34 @@ export default function Dashboard() {
         const res = await fetch(apiUrl, { headers });
         if (res.ok) {
           const data = await res.json();
-          // Sort newest first
-          setLinks(data.links.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)));
+          fetchedLinks = data.links;
           setLinksUsed(data.usage || 0);
           setIsPro(data.isPro || false);
         } else {
-          console.error('Failed to fetch links');
+          console.error('Failed to fetch links from primary database');
         }
       } catch (err) {
-        console.error(err);
-      } finally {
-        setLoadingLinks(false);
+        console.error('Network error fetching from primary database:', err);
+      } 
+      
+      // Fallback: If no links found in primary DB, try to load from Google Drive CSV Backup
+      if (fetchedLinks.length === 0 && session?.provider_token) {
+        try {
+          console.log('Falling back to Google Drive CSV backup...');
+          const driveLinks = await fetchLinksFromDrive(session.provider_token);
+          if (driveLinks.length > 0) {
+            fetchedLinks = driveLinks;
+          }
+        } catch (driveErr) {
+          console.error('Failed to load from Google Drive backup:', driveErr);
+        }
       }
+
+      setLinks(fetchedLinks.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)));
+      setLoadingLinks(false);
     };
     fetchLinks();
-  }, [user]);
+  }, [user, session]);
 
   const handleShorten = async (e) => {
     e.preventDefault();

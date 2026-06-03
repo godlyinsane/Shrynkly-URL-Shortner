@@ -127,3 +127,47 @@ export async function backupLinkToDrive(accessToken, linkData) {
     return false;
   }
 }
+
+/**
+ * Fetches and parses the CSV from Google Drive into an array of link objects.
+ * Useful as a fallback if the main database fails.
+ */
+export async function fetchLinksFromDrive(accessToken) {
+  const fileId = await findCSVFile(accessToken);
+  if (!fileId) return [];
+
+  const getResponse = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+    },
+  });
+
+  if (!getResponse.ok) {
+    throw new Error('Failed to download CSV for reading');
+  }
+
+  const csvText = await getResponse.text();
+  const lines = csvText.split('\n').filter(line => line.trim() !== '');
+  
+  if (lines.length <= 1) return []; // Just headers or empty
+
+  const links = [];
+  // Skip the first line (headers)
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    // Simple CSV parser for "Short Code, Original URL, Date"
+    // Handle potential quotes around Original URL
+    const match = line.match(/^([^,]+),(".*?"|[^,]+),(.*)$/);
+    if (match) {
+      links.push({
+        shortCode: match[1].trim(),
+        targetUrl: match[2].replace(/^"|"$/g, '').trim(),
+        createdAt: match[3].trim(),
+        clicks: 0 // Backup CSV doesn't track live clicks currently
+      });
+    }
+  }
+
+  // Sort newest first
+  return links.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+}

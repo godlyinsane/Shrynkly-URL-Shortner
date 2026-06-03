@@ -174,7 +174,10 @@ function App() {
       }
 
       setCurrentResult(newLink);
-      addLink(newLink);
+      // Only store on device (localStorage) for anonymous users!
+      if (!session?.user) {
+        addLink(newLink);
+      }
       setUrl('');
       setAlias('');
     } catch (err) {
