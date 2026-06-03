@@ -168,7 +168,7 @@ export default function Dashboard() {
       
       const res = await fetch(apiUrl, { method: 'DELETE', headers });
       if (res.ok) {
-        setLinks(prev => prev.filter(l => l.shortCode !== deletingLink.shortCode));
+        setLinks(prev => prev.map(l => l.shortCode === deletingLink.shortCode ? { ...l, deleted: true, deletedAt: new Date().toISOString() } : l));
         setDeletingLink(null);
       } else {
         const errorText = await res.text();
@@ -189,7 +189,8 @@ export default function Dashboard() {
   // Plan Limits
   const linkLimit = isPro ? 1000 : 50;
   const progressPercent = Math.min((linksUsed / linkLimit) * 100, 100);
-  const totalClicks = links.reduce((sum, link) => sum + (link.clicks || 0), 0);
+  const activeLinksArray = links.filter(link => !link.deleted);
+  const totalClicks = activeLinksArray.reduce((sum, link) => sum + (link.clicks || 0), 0);
   const firstName = user.user_metadata?.full_name?.split(' ')[0] || 'Creator';
 
   return (
@@ -268,7 +269,7 @@ export default function Dashboard() {
                 <Activity size={16} className="text-gray-600 group-hover:text-green-400 transition-colors" />
               </div>
               <div>
-                <p className="text-4xl font-bold">{links.length}</p>
+                <p className="text-4xl font-bold">{activeLinksArray.length}</p>
                 <p className="text-xs text-gray-500 mt-2">Shortened via Shrynkly</p>
               </div>
             </motion.div>
@@ -326,7 +327,9 @@ export default function Dashboard() {
                 <h3 className="font-medium text-white text-lg">Recent links</h3>
                 <p className="text-xs text-gray-500 mt-1">Links can't be edited after creation. Re-shrynk if needed.</p>
               </div>
-              <span className="text-xs text-blue-400 cursor-pointer hover:underline">View all</span>
+              <button onClick={() => navigate('/dashboard/links')} className="text-xs text-blue-400 hover:underline transition-colors">
+                View all
+              </button>
             </div>
 
             <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-2">
@@ -334,13 +337,13 @@ export default function Dashboard() {
                 <div className="h-full flex items-center justify-center">
                   <div className="w-6 h-6 border-2 border-white/20 border-t-white rounded-full animate-spin" />
                 </div>
-              ) : links.length === 0 ? (
+              ) : activeLinksArray.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-gray-500">
                   <LinkIcon size={32} className="mb-4 opacity-50" />
-                  <p className="text-sm">No links found. Shrynk one above!</p>
+                  <p className="text-sm">No active links found.</p>
                 </div>
               ) : (
-                links.map((link, i) => (
+                activeLinksArray.slice(0, 5).map((link, i) => (
                   <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-white/5 border border-transparent hover:border-white/10 hover:bg-white/10 transition-all gap-4">
                     
                     <div className="flex-1 min-w-0">

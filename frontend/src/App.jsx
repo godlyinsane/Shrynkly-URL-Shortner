@@ -10,6 +10,7 @@ import About from './pages/About';
 import Disclaimer from './pages/Disclaimer';
 import HowItWorks from './pages/HowItWorks';
 import Dashboard from './pages/Dashboard';
+import AllLinks from './pages/AllLinks';
 import CookieConsent from './components/CookieConsent';
 import ConfirmModal from './components/ConfirmModal';
 import { useAuth } from './context/AuthContext';
@@ -549,6 +550,7 @@ function App() {
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/dashboard/links" element={<AllLinks />} />
           <Route path="/not-found" element={<NotFound />} />
           <Route path="/:shortCode" element={<RedirectHandler />} />
         </Routes>
