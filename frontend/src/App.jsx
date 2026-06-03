@@ -13,6 +13,7 @@ import Dashboard from './pages/Dashboard';
 import CookieConsent from './components/CookieConsent';
 import { useAuth } from './context/AuthContext';
 import NotFound from './pages/NotFound';
+import { backupLinkToDrive } from './utils/googleDrive';
 
 function RedirectHandler() {
   const { shortCode } = useParams();
@@ -161,6 +162,16 @@ function App() {
         shortUrl: `${window.location.origin}/${data.shortCode}`,
         createdAt: new Date().toISOString()
       };
+
+      // Backup to Google Drive if user has a provider token
+      if (session?.provider_token) {
+        // Fire and forget, don't await so we don't block the UI
+        backupLinkToDrive(session.provider_token, {
+          shortCode: data.shortCode,
+          originalUrl: url,
+          date: new Date().toISOString()
+        }).catch(e => console.error("Drive Backup Error:", e));
+      }
 
       setCurrentResult(newLink);
       addLink(newLink);
