@@ -302,7 +302,7 @@ function App() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
-                className="relative w-full pt-12 md:pt-20 pb-16 overflow-hidden min-h-[90vh] flex flex-col items-center"
+                className={`relative w-full pt-12 md:pt-20 pb-16 overflow-hidden flex flex-col items-center ${user ? 'min-h-[60vh]' : 'min-h-[90vh]'}`}
               >
                 <div className="grid-overlay" />
         {/* Hero Section */}
@@ -315,7 +315,7 @@ function App() {
               URLs got out of hand. Shrynkly puts them back in their place - shorter, smarter, and fully under your control. Your browser does the work. Your data stays yours.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 w-full">
+            <div className={`flex flex-col sm:flex-row gap-4 justify-center items-center w-full ${user ? 'mb-4' : 'mb-16'}`}>
               {user ? (
                 <button onClick={() => navigate('/dashboard')} className="btn-white w-full sm:w-auto px-8">
                   Open Dashboard <ArrowRight size={16} />
