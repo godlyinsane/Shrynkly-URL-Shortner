@@ -287,7 +287,22 @@ export default {
 				// Increment click asynchronously
 				if (linkData) {
 					linkData.clicks = (linkData.clicks || 0) + 1;
-					ctx.waitUntil(env.LINKS.put(shortCode, JSON.stringify(linkData)));
+					const updateClick = async () => {
+						await env.LINKS.put(shortCode, JSON.stringify(linkData));
+						if (linkData.userId) {
+							const userLinksKey = `user_links:${linkData.userId}`;
+							const userLinksStr = await env.LINKS.get(userLinksKey);
+							if (userLinksStr) {
+								let userLinks = JSON.parse(userLinksStr);
+								const index = userLinks.findIndex((l: any) => l.shortCode === shortCode);
+								if (index !== -1) {
+									userLinks[index].clicks = linkData.clicks;
+									await env.LINKS.put(userLinksKey, JSON.stringify(userLinks));
+								}
+							}
+						}
+					};
+					ctx.waitUntil(updateClick());
 				}
 
 				return new Response(JSON.stringify({ targetUrl }), {
@@ -302,10 +317,7 @@ export default {
 			});
 		}
 
-		// Resolve Link API (For smooth frontend redirection without page bounce)
-		if (url.pathname.startsWith('/api/resolve/') && request.method === 'GET') {
-			// ... (existing code, keeping context clean)
-		}
+
 
 		// Refresh Google Token API
 		if (url.pathname === '/api/refresh-token' && request.method === 'POST') {
@@ -361,7 +373,31 @@ export default {
 				}
 
 				// Update click counter asynchronously (not waiting for it to finish)
-				// For simple demo, we just return redirect
+				let linkData: any = null;
+				try {
+					linkData = JSON.parse(linkDataStr);
+				} catch {}
+				
+				if (linkData) {
+					linkData.clicks = (linkData.clicks || 0) + 1;
+					const updateClick = async () => {
+						await env.LINKS.put(shortCode, JSON.stringify(linkData));
+						if (linkData.userId) {
+							const userLinksKey = `user_links:${linkData.userId}`;
+							const userLinksStr = await env.LINKS.get(userLinksKey);
+							if (userLinksStr) {
+								let userLinks = JSON.parse(userLinksStr);
+								const index = userLinks.findIndex((l: any) => l.shortCode === shortCode);
+								if (index !== -1) {
+									userLinks[index].clicks = linkData.clicks;
+									await env.LINKS.put(userLinksKey, JSON.stringify(userLinks));
+								}
+							}
+						}
+					};
+					ctx.waitUntil(updateClick());
+				}
+
 				return Response.redirect(targetUrl, 302);
 			}
 
