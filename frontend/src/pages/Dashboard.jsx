@@ -362,7 +362,7 @@ export default function Dashboard() {
                       
                       <div className="flex items-center gap-1">
                         <button onClick={() => copyToClipboard(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Copy">
-                          {copiedId === link.shortCode ? <Check size={16} className="text-green-500" /> : <Copy size={16} />}
+                          <Copy size={16} />
                         </button>
                         <button onClick={() => setDeletingLink(link)} className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
                           <Trash2 size={16} />
@@ -529,6 +529,21 @@ export default function Dashboard() {
         )}
       </AnimatePresence>
       
+      {/* Toast Notification */}
+      <AnimatePresence>
+        {copiedId && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed bottom-10 left-1/2 -translate-x-1/2 bg-[#222] text-white px-4 py-2 rounded-full shadow-2xl border border-white/10 flex items-center gap-2 z-50 font-medium text-sm"
+          >
+            <Check size={16} className="text-green-500" />
+            Link copied!
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </div>
   );
 }
