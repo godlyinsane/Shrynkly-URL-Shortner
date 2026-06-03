@@ -702,8 +702,6 @@ function App() {
         )}
       </AnimatePresence>
 
-      </AnimatePresence>
-
       <CookieConsent />
       
       <AnimatePresence>
