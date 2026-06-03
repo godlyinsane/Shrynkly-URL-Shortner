@@ -29,8 +29,7 @@ export default function Dashboard() {
   
   const [isPro, setIsPro] = useState(false);
   const [linksUsed, setLinksUsed] = useState(0);
-  const [deletingLink, setDeletingLink] = useState(null);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const [linksUsed, setLinksUsed] = useState(0);
 
   // Link Data State
   const [links, setLinks] = useState([]);
@@ -155,21 +154,18 @@ export default function Dashboard() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const confirmDelete = async () => {
-    if (!deletingLink) return;
-    setIsDeleting(true);
+  const confirmDelete = async (link) => {
     try {
       const headers = { 'Content-Type': 'application/json' };
       if (session?.access_token) {
         headers['Authorization'] = `Bearer ${session.access_token}`;
       }
-      let apiUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api/links/${deletingLink.shortCode}` : `/api/links/${deletingLink.shortCode}`;
+      let apiUrl = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api/links/${link.shortCode}` : `/api/links/${link.shortCode}`;
       apiUrl = apiUrl.replace(/([^:]\/)\/+/g, "$1"); // Fix any double slashes
       
       const res = await fetch(apiUrl, { method: 'DELETE', headers });
       if (res.ok) {
-        setLinks(prev => prev.map(l => l.shortCode === deletingLink.shortCode ? { ...l, deleted: true, deletedAt: new Date().toISOString() } : l));
-        setDeletingLink(null);
+        setLinks(prev => prev.map(l => l.shortCode === link.shortCode ? { ...l, deleted: true, deletedAt: new Date().toISOString() } : l));
       } else {
         const errorText = await res.text();
         alert(`Failed to delete link (${res.status}): ${errorText}`);
@@ -177,9 +173,18 @@ export default function Dashboard() {
     } catch (err) {
       console.error(err);
       alert(`Network error while deleting: ${err.message}`);
-    } finally {
-      setIsDeleting(false);
     }
+  };
+
+  const openDeleteModal = (link) => {
+    setConfirmConfig({
+      isOpen: true,
+      title: 'Delete Link',
+      message: 'Are you sure you want to delete this shortened URL? This action will permanently break the link for anyone who clicks it.',
+      confirmText: 'Delete Link',
+      isDestructive: true,
+      onConfirm: () => confirmDelete(link)
+    });
   };
 
   if (authLoading || !user) {
@@ -371,7 +376,7 @@ export default function Dashboard() {
                         <button onClick={() => copyToClipboard(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Copy">
                           <Copy size={16} />
                         </button>
-                        <button onClick={() => setDeletingLink(link)} className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
+                        <button onClick={() => openDeleteModal(link)} className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors" title="Delete">
                           <Trash2 size={16} />
                         </button>
                         <button onClick={() => setActiveQR(link.shortCode)} className="p-2 text-gray-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors" title="Show QR">
@@ -491,52 +496,6 @@ export default function Dashboard() {
               >
                 Copy Link instead
               </button>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {/* Delete Confirmation Modal */}
-        {deletingLink && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-            onClick={() => !isDeleting && setDeletingLink(null)}
-          >
-            <motion.div 
-              initial={{ scale: 0.95, y: 10 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-[#111] border border-red-500/30 p-8 rounded-3xl shadow-2xl relative flex flex-col items-center max-w-sm w-full"
-            >
-              <div className="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mb-6 border border-red-500/20 text-red-500">
-                <AlertCircle size={32} />
-              </div>
-              
-              <h3 className="text-xl font-medium text-white mb-2 text-center">Delete Link?</h3>
-              <p className="text-sm text-gray-400 text-center mb-6 leading-relaxed">
-                Warning: This will permanently delete <strong className="text-white">{window.location.host}/{deletingLink.shortCode}</strong>. Anyone who clicks this link will see a 404 Not Found error.
-              </p>
-              
-              <div className="flex gap-3 w-full">
-                <button 
-                  onClick={() => setDeletingLink(null)}
-                  disabled={isDeleting}
-                  className="flex-1 bg-white/5 hover:bg-white/10 text-white rounded-xl py-3 text-sm font-medium transition-colors disabled:opacity-50"
-                >
-                  Cancel
-                </button>
-                <button 
-                  onClick={confirmDelete}
-                  disabled={isDeleting}
-                  className="flex-1 bg-red-600 hover:bg-red-500 text-white rounded-xl py-3 text-sm font-medium transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  {isDeleting ? <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <Trash2 size={16} />}
-                  {isDeleting ? 'Deleting...' : 'Delete'}
-                </button>
-              </div>
             </motion.div>
           </motion.div>
         )}
