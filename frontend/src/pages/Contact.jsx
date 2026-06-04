@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Mail, Clock, HelpCircle } from 'lucide-react';
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+
 
 export default function Contact() {
   // Scroll to top on mount
@@ -82,12 +82,12 @@ export default function Contact() {
               </p>
             </div>
             <div className="mt-4 sm:mt-0 flex-shrink-0 sm:self-center">
-              <Link 
-                to="/faq" 
+              <a 
+                href="/faq" 
                 className="inline-flex items-center justify-center px-6 py-3 bg-black text-white dark:bg-white dark:text-black font-semibold rounded-xl hover:scale-105 transition-transform"
               >
                 View FAQs
-              </Link>
+              </a>
             </div>
           </div>
         </div>
