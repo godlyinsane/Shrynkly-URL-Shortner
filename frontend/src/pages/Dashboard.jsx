@@ -236,7 +236,7 @@ export default function Dashboard() {
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-[#111111] border border-black/5 dark:border-white/10 rounded-[2rem] p-8 md:p-12 relative overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none"
+          className="bg-white dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-[2rem] p-8 md:p-12 relative overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none"
         >
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
@@ -257,7 +257,7 @@ export default function Dashboard() {
             <form onSubmit={handleShorten} className="mt-8 flex flex-col gap-4">
               
               {/* Main URL Input Pill */}
-              <div className="flex items-center bg-gray-50 dark:bg-[#1a1a1a] border border-black/5 dark:border-white/10 rounded-full p-2 focus-within:border-black dark:focus-within:border-white/30 focus-within:ring-4 focus-within:ring-black/5 dark:focus-within:ring-white/5 transition-all">
+              <div className="flex items-center bg-gray-50 dark:bg-[#1a1a1a] border border-black/15 dark:border-white/10 rounded-full p-2 focus-within:border-black dark:focus-within:border-white/30 focus-within:ring-4 focus-within:ring-black/10 dark:focus-within:ring-white/5 transition-all">
                 <div className="pl-4 pr-2 text-gray-500">
                   <LinkIcon size={18} />
                 </div>
@@ -285,7 +285,7 @@ export default function Dashboard() {
         {/* MIDDLE ROW: Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white dark:bg-[#111111] border border-black/5 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/10 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-white dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
               <div className="flex justify-between items-start mb-6">
                 <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Total Clicks</h3>
                 <BarChart3 size={16} className="text-gray-600 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors" />
@@ -296,7 +296,7 @@ export default function Dashboard() {
               </div>
             </motion.div>
             
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white dark:bg-[#111111] border border-black/5 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/10 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
               <div className="flex justify-between items-start mb-6">
                 <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Active Links</h3>
                 <Activity size={16} className="text-gray-600 group-hover:text-green-500 dark:group-hover:text-green-400 transition-colors" />
@@ -307,7 +307,7 @@ export default function Dashboard() {
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white dark:bg-[#111111] border border-black/5 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/10 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="bg-white dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
               <div className="flex justify-between items-start mb-6">
                 <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Avg. Lifetime</h3>
                 <Clock size={16} className="text-gray-600 group-hover:text-purple-500 dark:group-hover:text-purple-400 transition-colors" />
@@ -318,7 +318,7 @@ export default function Dashboard() {
               </div>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-white dark:bg-[#111111] border border-black/5 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/10 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-white dark:bg-[#111111] border border-black/15 dark:border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-black/30 dark:hover:border-white/20 transition-all cursor-default group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
               <div className="flex justify-between items-start mb-6">
                 <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 tracking-wider uppercase">Monthly Links</h3>
                 <Activity size={16} className="text-gray-600 group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors" />
@@ -343,7 +343,7 @@ export default function Dashboard() {
         <div className="flex flex-col gap-6">
           
           {/* Recent Links List */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="w-full bg-white dark:bg-[#111111] border border-black/5 dark:border-white/10 hover:border-black/10 dark:hover:border-white/20 transition-all rounded-3xl p-6 flex flex-col min-h-[400px] group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="w-full bg-white dark:bg-[#111111] border border-black/15 dark:border-white/10 hover:border-black/30 dark:hover:border-white/20 transition-all rounded-3xl p-6 flex flex-col min-h-[400px] group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
             <div className="flex justify-between items-center mb-6">
               <div>
                 <h3 className="font-medium text-gray-900 dark:text-white text-lg">Recent links</h3>
@@ -366,7 +366,7 @@ export default function Dashboard() {
                 </div>
               ) : (
                 activeLinksArray.slice(0, 5).map((link, i) => (
-                  <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-transparent hover:border-black/5 dark:hover:border-white/10 hover:bg-white dark:hover:bg-white/10 transition-all hover:shadow-md dark:hover:shadow-none gap-4">
+                  <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-gray-50 dark:bg-white/5 border border-transparent hover:border-black/15 dark:hover:border-white/10 hover:bg-white dark:hover:bg-white/10 transition-all hover:shadow-md dark:hover:shadow-none gap-4">
                     
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-1">
@@ -448,7 +448,7 @@ export default function Dashboard() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 10 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 p-8 rounded-3xl shadow-2xl relative flex flex-col items-center max-w-sm w-full"
+              className="bg-white dark:bg-[#111] border border-black/15 dark:border-white/10 p-8 rounded-3xl shadow-2xl relative flex flex-col items-center max-w-sm w-full"
             >
               <button 
                 onClick={() => setActiveQR(null)}
@@ -457,7 +457,7 @@ export default function Dashboard() {
                 <X size={20} />
               </button>
               
-              <div className="w-12 h-12 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center mb-6 border border-black/5 dark:border-white/10">
+              <div className="w-12 h-12 rounded-full bg-gray-50 dark:bg-white/5 flex items-center justify-center mb-6 border border-black/15 dark:border-white/10">
                 <QrCode size={20} className="text-gray-900 dark:text-white" />
               </div>
               
@@ -466,7 +466,7 @@ export default function Dashboard() {
                 Points to <span className="text-gray-900 dark:text-white">{window.location.host}/{activeQR}</span>
               </p>
               
-              <div className="bg-gray-50 p-4 rounded-2xl w-full flex justify-center border border-black/5 dark:border-transparent">
+              <div className="bg-gray-50 p-4 rounded-2xl w-full flex justify-center border border-black/15 dark:border-transparent">
                 <QRCodeSVG value={`${window.location.origin}/${activeQR}`} size={200} />
               </div>
               
