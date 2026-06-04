@@ -283,7 +283,7 @@ export default function Dashboard() {
         </motion.div>
 
         {/* MIDDLE ROW: Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors cursor-default group">
               <div className="flex justify-between items-start mb-6">
@@ -315,6 +315,18 @@ export default function Dashboard() {
               <div>
                 <p className="text-4xl font-bold">30d</p>
                 <p className="text-xs text-gray-500 mt-2">Before expiration</p>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors cursor-default group relative overflow-hidden">
+              <div className="absolute bottom-0 left-0 h-1 bg-blue-500/30 transition-all duration-1000" style={{ width: `${progressPercent}%` }} />
+              <div className="flex justify-between items-start mb-6 relative z-10">
+                <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase">Monthly Links</h3>
+                <Activity size={16} className="text-gray-600 group-hover:text-amber-400 transition-colors" />
+              </div>
+              <div className="relative z-10">
+                <p className="text-4xl font-bold">{linksUsed} <span className="text-xl text-gray-500 font-medium">/ {linkLimit}</span></p>
+                <p className="text-xs text-gray-500 mt-2">Resets on the 1st of every month</p>
               </div>
             </motion.div>
         </div>
