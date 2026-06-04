@@ -296,9 +296,15 @@ function App() {
                 )}
               </div>
             ) : (
-              <button onClick={signInWithGoogle} className="btn-black py-2 px-5 text-sm cursor-pointer">
+              <motion.button 
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                onClick={signInWithGoogle} 
+                className="btn-black py-2 px-5 text-sm cursor-pointer"
+              >
                 Sign In <ArrowRight size={14} />
-              </button>
+              </motion.button>
             )}
           </div>
         </div>
@@ -336,17 +342,35 @@ function App() {
 
             <div className={`flex flex-col sm:flex-row gap-4 justify-center items-center w-full ${user ? 'mb-4' : 'mb-16'}`}>
               {user ? (
-                <button onClick={() => navigate('/dashboard')} className="btn-white w-full sm:w-auto px-8">
+                <motion.button 
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                  onClick={() => navigate('/dashboard')} 
+                  className="btn-white w-full sm:w-auto px-8"
+                >
                   Open Dashboard <ArrowRight size={16} />
-                </button>
+                </motion.button>
               ) : (
                 <>
-                  <button onClick={() => document.getElementById('urlInput').focus()} className="btn-white w-full sm:w-auto">
+                  <motion.button 
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                    onClick={() => document.getElementById('urlInput').focus()} 
+                    className="btn-white w-full sm:w-auto"
+                  >
                     Get Started <ArrowRight size={16} />
-                  </button>
-                  <a href="#features" className="btn-white w-full sm:w-auto">
+                  </motion.button>
+                  <motion.a 
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                    href="#features" 
+                    className="btn-white w-full sm:w-auto"
+                  >
                     Explore Features
-                  </a>
+                  </motion.a>
                 </>
               )}
             </div>
@@ -364,9 +388,12 @@ function App() {
                       placeholder="Paste your long URL here..."
                       className="flex-1 bg-transparent border-0 py-3 px-4 sm:py-4 sm:px-6 text-base sm:text-lg focus:outline-none placeholder:text-gray-400 dark:placeholder:text-gray-600 font-medium text-black dark:text-white rounded-2xl sm:rounded-full"
                     />
-                    <button 
+                    <motion.button 
                       type="submit"
                       disabled={loading || !turnstileToken}
+                      whileHover={loading || !turnstileToken ? {} : { scale: 1.05 }}
+                      whileTap={loading || !turnstileToken ? {} : { scale: 0.95 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 10 }}
                       className="btn-black flex items-center justify-center min-w-[140px] rounded-2xl sm:rounded-full py-3 sm:py-4 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {loading ? (
@@ -374,7 +401,7 @@ function App() {
                       ) : (
                         <>Shrynk it <ArrowRight size={18} /></>
                       )}
-                    </button>
+                    </motion.button>
                   </form>
                 </div>
                 <div className="flex justify-center mt-6">
