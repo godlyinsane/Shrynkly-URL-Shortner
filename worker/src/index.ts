@@ -194,8 +194,7 @@ export default {
 
 				return new Response(JSON.stringify({
 					links: activeLinks,
-					usage,
-					isPro
+					usage
 				}), {
 					headers: { 'Content-Type': 'application/json', ...corsHeaders },
 				});
