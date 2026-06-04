@@ -1,12 +1,123 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link2, Clock, BarChart, QrCode, Users, Minus, Calendar, LineChart, Layers, Edit, Lock, Headphones } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 export default function Pricing() {
+  const { session, user } = useAuth();
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   // Ensure we scroll to the top of the page when the route loads
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      if (window.Razorpay) {
+        resolve(true);
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
+  const handleCheckout = async () => {
+    if (!user) {
+      alert('Please sign in first to upgrade to Pro!');
+      navigate('/');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const isScriptLoaded = await loadRazorpayScript();
+      if (!isScriptLoaded) {
+        alert('Failed to load payment gateway. Please check your connection.');
+        setLoading(false);
+        return;
+      }
+
+      const headers = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
+      const apiUrl = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${apiUrl}/api/create-order`, {
+        method: 'POST',
+        headers
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        alert(errorData.error || 'Failed to initialize checkout');
+        setLoading(false);
+        return;
+      }
+
+      const { order_id, amount, currency, key_id } = await res.json();
+
+      const options = {
+        key: key_id,
+        amount: amount,
+        currency: currency,
+        name: 'Shrynkly',
+        description: 'Shrynkly Pro Subscription',
+        order_id: order_id,
+        handler: async function (response) {
+          try {
+            const verifyRes = await fetch(`${apiUrl}/api/verify-payment`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              })
+            });
+
+            if (verifyRes.ok) {
+              alert('Payment successful! You are now a Pro user.');
+              navigate('/dashboard');
+            } else {
+              const err = await verifyRes.json();
+              alert(err.error || 'Payment verification failed');
+            }
+          } catch (e) {
+            console.error(e);
+            alert('Payment verification failed');
+          }
+        },
+        prefill: {
+          name: user.user_metadata?.full_name || '',
+          email: user.email || ''
+        },
+        theme: {
+          color: '#2563eb'
+        }
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', function (response) {
+        console.error(response.error);
+        alert(response.error.description);
+      });
+      
+      rzp.open();
+
+    } catch (err) {
+      console.error(err);
+      alert('An unexpected error occurred. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <motion.div 
@@ -82,8 +193,12 @@ export default function Pricing() {
                 </li>
               ))}
             </ul>
-            <button className="w-full py-3 px-4 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25 transition-colors">
-              Go Pro
+            <button 
+              onClick={handleCheckout}
+              disabled={loading}
+              className="w-full py-3 px-4 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25 transition-colors disabled:opacity-70 flex justify-center items-center gap-2"
+            >
+              {loading ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : 'Go Pro'}
             </button>
           </div>
         </div>

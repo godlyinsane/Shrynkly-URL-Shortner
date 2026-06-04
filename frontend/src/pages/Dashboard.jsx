@@ -539,14 +539,7 @@ export default function Dashboard() {
         </div>
       </main>
 
-      {/* Dev Toggle for testing */}
-      <button 
-        onClick={() => setIsPro(!isPro)}
-        className="fixed bottom-4 right-4 bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-full text-xs font-bold shadow-lg z-50 flex items-center gap-2 transition-colors border border-white/20"
-      >
-        Toggle Pro (Dev)
-        <span className={`w-2 h-2 rounded-full ${isPro ? 'bg-green-400' : 'bg-red-400'}`}></span>
-      </button>
+
 
       {/* QR Code Modal Overlay */}
       <AnimatePresence>
