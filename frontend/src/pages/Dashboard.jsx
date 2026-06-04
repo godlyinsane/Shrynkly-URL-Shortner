@@ -279,37 +279,8 @@ export default function Dashboard() {
                   </button>
               </div>
             </form>
-          </div>
-        </motion.div>
-
-        {/* HORIZONTAL PROGRESS BAR: Monthly Limit */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="bg-[#111111] border border-white/10 rounded-2xl p-4 md:p-6"
-        >
-          <div className="flex justify-between items-end mb-3">
-            <div>
-              <h3 className="text-sm font-semibold text-gray-300">Monthly Usage</h3>
-              <p className="text-xs text-gray-500 mt-1">Free tier allows up to {linkLimit} links (resets on the 1st)</p>
-            </div>
-            <div className="text-right">
-              <p className="text-2xl font-bold text-white leading-none">
-                {linksUsed} <span className="text-base text-gray-500 font-medium">/ {linkLimit}</span>
-              </p>
-            </div>
-          </div>
-          <div className="w-full bg-white/5 rounded-full h-2.5 overflow-hidden">
-            <div 
-              className={`h-2.5 rounded-full transition-all duration-1000 ease-out ${progressPercent >= 90 ? 'bg-red-500' : progressPercent >= 75 ? 'bg-amber-500' : 'bg-blue-500'}`} 
-              style={{ width: `${progressPercent}%` }} 
-            />
-          </div>
-        </motion.div>
-
         {/* MIDDLE ROW: Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors cursor-default group">
               <div className="flex justify-between items-start mb-6">
@@ -341,6 +312,25 @@ export default function Dashboard() {
               <div>
                 <p className="text-4xl font-bold">30d</p>
                 <p className="text-xs text-gray-500 mt-2">Before expiration</p>
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors cursor-default group">
+              <div className="flex justify-between items-start mb-4">
+                <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase">Monthly Links</h3>
+                <Activity size={16} className="text-gray-600 group-hover:text-amber-400 transition-colors" />
+              </div>
+              <div className="w-full mt-auto">
+                <div className="flex justify-between items-end mb-2">
+                  <span className="text-sm font-medium text-gray-400">{linksUsed} used</span>
+                  <span className="text-sm font-medium text-gray-500">{linkLimit} limit</span>
+                </div>
+                <div className="w-full bg-white/5 rounded-full h-2.5 overflow-hidden">
+                  <div 
+                    className={`h-2.5 rounded-full transition-all duration-1000 ease-out ${progressPercent >= 90 ? 'bg-red-500' : progressPercent >= 75 ? 'bg-amber-500' : 'bg-blue-500'}`} 
+                    style={{ width: `${progressPercent}%` }} 
+                  />
+                </div>
               </div>
             </motion.div>
         </div>
