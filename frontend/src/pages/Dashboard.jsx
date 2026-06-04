@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { QRCodeSVG } from 'qrcode.react';
-import { fetchLinksFromDrive } from '../utils/googleDrive';
+import { fetchLinksFromDrive, backupLinkToDrive } from '../utils/googleDrive';
 import ConfirmModal from '../components/ConfirmModal';
 import { 
   Link as LinkIcon, 
@@ -131,6 +131,16 @@ export default function Dashboard() {
           clicks: 0,
           createdAt: new Date().toISOString()
         };
+
+        // Backup to Google Drive if user has a provider token
+        if (session?.provider_token) {
+          backupLinkToDrive(session, {
+            shortCode: data.shortCode,
+            originalUrl: url.trim(),
+            date: new Date().toISOString()
+          }).catch(e => console.error("Drive Backup Error:", e));
+        }
+
         setLinks(prev => [newLink, ...prev]);
         setLinksUsed(prev => prev + 1);
         setUrl('');
