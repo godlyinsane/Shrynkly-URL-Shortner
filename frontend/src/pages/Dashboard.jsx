@@ -319,15 +319,12 @@ export default function Dashboard() {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors cursor-default group">
-              <div className="flex justify-between items-start mb-4">
+              <div className="flex justify-between items-start mb-6">
                 <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase">Monthly Links</h3>
                 <Activity size={16} className="text-gray-600 group-hover:text-amber-400 transition-colors" />
               </div>
-              <div className="w-full mt-auto">
-                <div className="flex justify-between items-end mb-2">
-                  <span className="text-sm font-medium text-gray-400">{linksUsed} used</span>
-                  <span className="text-sm font-medium text-gray-500">{linkLimit} limit</span>
-                </div>
+              <div>
+                <p className="text-4xl font-bold mb-4">{linksUsed} <span className="text-xl text-gray-500 font-medium">/ {linkLimit}</span></p>
                 <div className="w-full bg-white/5 rounded-full h-2.5 overflow-hidden">
                   <div 
                     className={`h-2.5 rounded-full transition-all duration-1000 ease-out ${progressPercent >= 90 ? 'bg-red-500' : progressPercent >= 75 ? 'bg-amber-500' : 'bg-blue-500'}`} 
