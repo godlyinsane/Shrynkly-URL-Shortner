@@ -185,8 +185,8 @@ export default {
 				return new Response(JSON.stringify({ shortCode, shortUrl: `${url.origin}/${shortCode}` }), {
 					headers: { 'Content-Type': 'application/json', ...corsHeaders },
 				});
-			} catch (e) {
-				return new Response(JSON.stringify({ error: 'Internal Server Error' }), {
+			} catch (e: any) {
+				return new Response(JSON.stringify({ error: e.message || 'Internal Server Error' }), {
 					status: 500,
 					headers: { 'Content-Type': 'application/json', ...corsHeaders },
 				});
