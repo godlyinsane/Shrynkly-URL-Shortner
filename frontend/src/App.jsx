@@ -46,7 +46,7 @@ function RedirectHandler() {
 
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center text-center">
-      <div className="w-8 h-8 border-4 border-gray-200 border-t-black dark:border-white/10 dark:border-t-white rounded-full animate-spin mb-4" />
+      <div className="w-8 h-8 border-4 border-black/10 border-t-black dark:border-white/10 dark:border-t-white rounded-full animate-spin mb-4" />
       <h2 className="text-xl font-bold text-black dark:text-white">Redirecting...</h2>
       <p className="text-gray-500 mt-2">Taking you to your destination</p>
     </div>
@@ -213,7 +213,7 @@ function App() {
     <div className="min-h-screen font-sans selection:bg-black/10 dark:selection:bg-white/20 bg-white text-black dark:bg-[#0a0a0a] dark:text-white relative z-0 transition-colors duration-300">
       
       {/* Header */}
-      <header className="sticky top-0 w-full z-50 px-4 py-4 border-b border-gray-200 dark:border-white/10 bg-white/70 dark:bg-[#0a0a0a]/70 backdrop-blur-md transition-colors duration-300">
+      <header className="sticky top-0 w-full z-50 px-4 py-4 border-b border-black/10 dark:border-white/10 bg-white/70 dark:bg-[#0a0a0a]/70 backdrop-blur-md transition-colors duration-300">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-2">
             <RouterLink to="/" onClick={handleLogoClick} className="font-bold text-2xl tracking-tight flex items-center gap-2 text-black dark:text-white hover:opacity-80 transition-opacity">
@@ -250,8 +250,8 @@ function App() {
                   <img src={user.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${user.email}`} alt="Avatar" className="w-8 h-8 rounded-full" />
                 </button>
                 {showAuthDropdown && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-[#111111] border border-gray-200 dark:border-white/10 rounded-xl shadow-lg z-50 overflow-hidden">
-                    <div className="px-4 py-3 border-b border-gray-200 dark:border-white/10">
+                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-[#111111] border border-black/10 dark:border-white/10 rounded-xl shadow-lg z-50 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-black/10 dark:border-white/10">
                       <p className="text-sm font-medium text-black dark:text-white truncate">{user.user_metadata?.full_name || 'User'}</p>
                       <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user.email}</p>
                     </div>
@@ -260,7 +260,7 @@ function App() {
                         setShowAuthDropdown(false);
                         navigate('/dashboard');
                       }}
-                      className="w-full text-left px-4 py-2 text-sm text-black dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-gray-200 dark:border-white/10"
+                      className="w-full text-left px-4 py-2 text-sm text-black dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-black/10 dark:border-white/10"
                     >
                       Dashboard
                     </button>
@@ -343,7 +343,7 @@ function App() {
 
             {/* Shortener Box */}
             {!user && (
-              <div className="w-full max-w-2xl bg-white dark:bg-[#111111] border border-gray-200 dark:border-white/10 rounded-3xl sm:rounded-full p-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative z-20 transition-all duration-500 hover:shadow-xl hover:border-gray-400 dark:hover:border-white/30 focus-within:ring-4 focus-within:ring-black/5 dark:focus-within:ring-white/10 focus-within:border-black dark:focus-within:border-white">
+              <div className="w-full max-w-2xl bg-white dark:bg-[#111111] border border-black/10 dark:border-white/10 rounded-3xl sm:rounded-full p-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none relative z-20 transition-all duration-500 hover:shadow-xl hover:border-gray-400 dark:hover:border-white/30 focus-within:ring-4 focus-within:ring-black/5 dark:focus-within:ring-white/10 focus-within:border-black dark:focus-within:border-white">
               <form onSubmit={handleShorten} className="flex flex-col sm:flex-row gap-2">
                 <input
                   id="urlInput"
@@ -387,7 +387,7 @@ function App() {
                 initial={{ opacity: 0, y: -10, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-2xl mt-6 p-6 bg-white dark:bg-[#111111] border border-gray-200 dark:border-white/10 rounded-[2rem] text-left shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none z-20 relative"
+                className="w-full max-w-2xl mt-6 p-6 bg-white dark:bg-[#111111] border border-black/10 dark:border-white/10 rounded-[2rem] text-left shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none z-20 relative"
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="overflow-hidden flex-1 w-full">
@@ -408,7 +408,7 @@ function App() {
                       className={`flex-1 sm:flex-none flex items-center justify-center gap-2 p-4 rounded-xl transition-all border ${
                         copiedId === 'current' 
                           ? 'bg-green-50 dark:bg-green-500/10 border-green-200 dark:border-green-500/20 text-green-600 dark:text-green-400' 
-                          : 'bg-white dark:bg-[#1a1a1a] border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 text-black dark:text-white'
+                          : 'bg-white dark:bg-[#1a1a1a] border-black/10 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 text-black dark:text-white'
                       }`}
                     >
                       {copiedId === 'current' ? <Check size={18} className="text-green-500"/> : <Copy size={18}/>}
@@ -416,7 +416,7 @@ function App() {
                     <button 
                       onClick={() => setShowQR(!showQR)}
                       className={`flex-1 sm:flex-none flex items-center justify-center gap-2 p-4 rounded-xl transition-all border ${
-                        showQR ? 'bg-gray-100 dark:bg-white/20 border-gray-300 dark:border-white/30 text-black dark:text-white' : 'bg-white dark:bg-[#1a1a1a] border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300'
+                        showQR ? 'bg-gray-100 dark:bg-white/20 border-gray-300 dark:border-white/30 text-black dark:text-white' : 'bg-white dark:bg-[#1a1a1a] border-black/10 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 text-gray-600 dark:text-gray-300'
                       }`} 
                     >
                       <QrCode size={18} />
@@ -431,9 +431,9 @@ function App() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden flex justify-center border-t border-gray-100 dark:border-white/10 mt-6 pt-6"
+                      className="overflow-hidden flex justify-center border-t border-black/10 dark:border-white/10 mt-6 pt-6"
                     >
-                      <div className="p-4 border border-gray-200 dark:border-white/10 rounded-2xl bg-white dark:bg-white shadow-sm">
+                      <div className="p-4 border border-black/10 dark:border-white/10 rounded-2xl bg-white dark:bg-white shadow-sm">
                         <QRCodeSVG value={currentResult.shortUrl} size={160} />
                       </div>
                     </motion.div>
@@ -452,7 +452,7 @@ function App() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="w-full border-y border-gray-100 dark:border-white/5 py-16 bg-white dark:bg-[#0a0a0a] relative z-10 transition-colors duration-300"
+        className="w-full border-y border-black/10 dark:border-white/5 py-16 bg-white dark:bg-[#0a0a0a] relative z-10 transition-colors duration-300"
       >
         <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 text-center divide-x-0 md:divide-x divide-gray-100 dark:divide-white/5">
           <div className="flex flex-col items-center px-4">
@@ -481,7 +481,7 @@ function App() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="w-full bg-[#fcfcfc] dark:bg-[#0f0f0f] py-32 px-4 relative z-10 border-b border-gray-100 dark:border-white/5 transition-colors duration-300"
+        className="w-full bg-[#fcfcfc] dark:bg-[#0f0f0f] py-32 px-4 relative z-10 border-b border-black/10 dark:border-white/5 transition-colors duration-300"
       >
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16 flex flex-col items-center">
@@ -501,8 +501,8 @@ function App() {
               { icon: <Smartphone size={20} />, title: 'Works on any device', desc: 'Fully responsive design lets you manage your links seamlessly on any device.' },
               { icon: <Ban size={20} />, title: 'Zero Ads. Ever.', desc: 'Enjoy a completely ad-free experience on both our free and paid plans.' },
             ].map((feature, i) => (
-              <div key={i} className="bg-white dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-[1.5rem] p-8 hover:border-gray-400 dark:hover:border-white/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] group cursor-pointer shadow-sm dark:shadow-none">
-                <div className="w-12 h-12 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-white/10 rounded-xl flex items-center justify-center text-black dark:text-white mb-6 group-hover:scale-110 transition-transform duration-300">
+              <div key={i} className="bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-[1.5rem] p-8 hover:border-gray-400 dark:hover:border-white/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] group cursor-pointer shadow-sm dark:shadow-none">
+                <div className="w-12 h-12 bg-gray-50 dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 rounded-xl flex items-center justify-center text-black dark:text-white mb-6 group-hover:scale-110 transition-transform duration-300">
                   {feature.icon}
                 </div>
                 <h3 className="text-xl font-bold mb-2 tracking-tight text-black dark:text-white">{feature.title}</h3>
@@ -520,31 +520,31 @@ function App() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="w-full bg-white dark:bg-[#050505] text-black dark:text-white py-32 px-4 relative z-10 border-b border-gray-100 dark:border-white/5 transition-colors duration-300"
+        className="w-full bg-white dark:bg-[#050505] text-black dark:text-white py-32 px-4 relative z-10 border-b border-black/10 dark:border-white/5 transition-colors duration-300"
       >
         <div className="max-w-6xl mx-auto flex flex-col items-center">
           <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-4 text-center">Why Shrynkly?</h2>
           <p className="text-gray-500 dark:text-gray-400 text-lg mb-16 text-center">Built for speed, privacy, and simplicity.</p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-16">
-            <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-[2rem] p-8 hover:bg-gray-100 dark:hover:bg-[#111] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
-              <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center mb-6 border border-gray-200 dark:border-white/20 group-hover:scale-110 transition-transform duration-300">
+            <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-[2rem] p-8 hover:bg-gray-100 dark:hover:bg-[#111] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+              <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center mb-6 border border-black/10 dark:border-white/20 group-hover:scale-110 transition-transform duration-300">
                 <Zap size={20} />
               </div>
               <h3 className="text-xl font-bold mb-3 text-black dark:text-white">Lightning Fast</h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Process links in milliseconds with our heavily optimized edge engine.</p>
             </div>
             
-            <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-[2rem] p-8 hover:bg-gray-100 dark:hover:bg-[#111] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
-              <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center mb-6 border border-gray-200 dark:border-white/20 group-hover:scale-110 transition-transform duration-300">
+            <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-[2rem] p-8 hover:bg-gray-100 dark:hover:bg-[#111] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+              <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center mb-6 border border-black/10 dark:border-white/20 group-hover:scale-110 transition-transform duration-300">
                 <Shield size={20} />
               </div>
               <h3 className="text-xl font-bold mb-3 text-black dark:text-white">100% Secure</h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">Your data never leaves your device. Links are processed locally.</p>
             </div>
             
-            <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-200 dark:border-white/10 rounded-[2rem] p-8 hover:bg-gray-100 dark:hover:bg-[#111] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
-              <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center mb-6 border border-gray-200 dark:border-white/20 group-hover:scale-110 transition-transform duration-300">
+            <div className="bg-gray-50 dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-[2rem] p-8 hover:bg-gray-100 dark:hover:bg-[#111] transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group">
+              <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center mb-6 border border-black/10 dark:border-white/20 group-hover:scale-110 transition-transform duration-300">
                 <Globe size={20} />
               </div>
               <h3 className="text-xl font-bold mb-3 text-black dark:text-white">Works Anywhere</h3>
@@ -552,10 +552,10 @@ function App() {
             </div>
           </div>
           <div className="flex flex-wrap justify-center gap-4 text-xs font-medium">
-            <span className="px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> No signup required</span>
-            <span className="px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> Instant generation</span>
-            <span className="px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> Privacy guaranteed</span>
-            <span className="px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> Forever free</span>
+            <span className="px-4 py-2 rounded-full border border-black/10 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> No signup required</span>
+            <span className="px-4 py-2 rounded-full border border-black/10 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> Instant generation</span>
+            <span className="px-4 py-2 rounded-full border border-black/10 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> Privacy guaranteed</span>
+            <span className="px-4 py-2 rounded-full border border-black/10 dark:border-white/10 flex items-center gap-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent"><Check size={14} className="text-green-500"/> Forever free</span>
           </div>
         </div>
       </motion.section>
@@ -637,9 +637,9 @@ function App() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-[#111] shadow-2xl z-50 flex flex-col border-l border-gray-100 dark:border-white/10"
+              className="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-[#111] shadow-2xl z-50 flex flex-col border-l border-black/10 dark:border-white/10"
             >
-              <div className="p-6 border-b border-gray-100 dark:border-white/10 flex items-center justify-between">
+              <div className="p-6 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
                 <h2 className="text-xl font-bold flex items-center gap-2 text-black dark:text-white"><History size={20}/> Link History</h2>
                 <button onClick={() => setShowHistory(false)} className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 transition-colors text-gray-500 dark:text-gray-400">
                   ✕
@@ -660,7 +660,7 @@ function App() {
                       </button>
                     </div>
                     {links.map((link) => (
-                      <div key={link.id} className="bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-white/10 rounded-2xl p-4 group">
+                      <div key={link.id} className="bg-gray-50 dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 rounded-2xl p-4 group">
                         <a 
                           href={link.shortUrl} 
                           onClick={(e) => {
@@ -684,7 +684,7 @@ function App() {
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => copyToClipboard(link.shortUrl, link.id)}
-                            className="flex-1 py-1.5 rounded-lg bg-white dark:bg-[#222] border border-gray-200 dark:border-white/10 text-sm font-semibold flex items-center justify-center gap-1 hover:border-black dark:hover:border-white transition-colors text-black dark:text-white"
+                            className="flex-1 py-1.5 rounded-lg bg-white dark:bg-[#222] border border-black/10 dark:border-white/10 text-sm font-semibold flex items-center justify-center gap-1 hover:border-black dark:hover:border-white transition-colors text-black dark:text-white"
                           >
                             <Copy size={14} /> Copy
                           </button>
