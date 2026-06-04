@@ -376,7 +376,7 @@ function App() {
                 </div>
                 <div className="flex justify-center mt-6">
                   <Turnstile 
-                    siteKey="1x00000000000000000000AA" 
+                    siteKey="0x4AAAAAADe2ToZA8cEkWkBu" 
                     onSuccess={(token) => setTurnstileToken(token)}
                     options={{ theme: theme === 'dark' ? 'dark' : 'light' }}
                   />
