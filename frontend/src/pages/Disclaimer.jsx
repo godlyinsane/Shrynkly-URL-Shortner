@@ -80,12 +80,15 @@ export default function Disclaimer() {
           <p className="text-base text-gray-600 dark:text-gray-400 mb-6">
             If you need to report a malicious link, please reach out to our support team.
           </p>
-          <a 
+          <motion.a 
             href="/contact" 
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white dark:bg-white dark:text-black font-bold rounded-xl hover:scale-105 transition-transform mb-8 shadow-md"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white dark:bg-white dark:text-black font-bold rounded-xl mb-8 shadow-md"
           >
             Contact Support
-          </a>
+          </motion.a>
           <p className="text-sm text-gray-400 dark:text-gray-500">
             Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>

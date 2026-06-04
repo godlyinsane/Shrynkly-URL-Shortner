@@ -82,12 +82,15 @@ export default function Contact() {
               </p>
             </div>
             <div className="mt-4 sm:mt-0 flex-shrink-0 sm:self-center">
-              <a 
+              <motion.a 
                 href="/faq" 
-                className="inline-flex items-center justify-center px-6 py-3 bg-black text-white dark:bg-white dark:text-black font-semibold rounded-xl hover:scale-105 transition-transform"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                className="inline-flex items-center justify-center px-6 py-3 bg-black text-white dark:bg-white dark:text-black font-semibold rounded-xl shadow-md"
               >
                 View FAQs
-              </a>
+              </motion.a>
             </div>
           </div>
         </div>
