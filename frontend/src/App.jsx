@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, ArrowRight, Check, Copy, QrCode, Zap, History, Trash2, Scissors, Globe, Layers, Shield, Clock, Sun, Moon, BarChart2, LayoutDashboard, Smartphone, Ban } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
+import { Turnstile } from '@marsidev/react-turnstile';
 import { useLinkStore } from './stores/useLinkStore';
 import { Routes, Route, useLocation, Link as RouterLink, useNavigate, Navigate, useParams } from 'react-router-dom';
 import FAQ from './pages/FAQ';
@@ -108,6 +109,7 @@ function App() {
 
   const [url, setUrl] = useState('');
   const [alias, setAlias] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [currentResult, setCurrentResult] = useState(null);
@@ -137,6 +139,11 @@ function App() {
       return;
     }
 
+    if (!session?.access_token && !turnstileToken) {
+      setError('Please wait for the security check to complete.');
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -149,7 +156,7 @@ function App() {
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ url, alias: alias || undefined })
+        body: JSON.stringify({ url, alias: alias || undefined, turnstileToken })
       });
 
       const data = await response.json();
@@ -355,8 +362,8 @@ function App() {
                 />
                 <button 
                   type="submit"
-                  disabled={loading}
-                  className="btn-black flex items-center justify-center min-w-[140px] rounded-2xl sm:rounded-full py-3 sm:py-4"
+                  disabled={loading || !turnstileToken}
+                  className="btn-black flex items-center justify-center min-w-[140px] rounded-2xl sm:rounded-full py-3 sm:py-4 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-white/30 border-t-white dark:border-black/30 dark:border-t-black rounded-full animate-spin" />
@@ -365,6 +372,13 @@ function App() {
                   )}
                 </button>
               </form>
+              <div className="flex justify-center mt-4">
+                <Turnstile 
+                  siteKey="1x00000000000000000000AA" 
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  options={{ theme: theme === 'dark' ? 'dark' : 'light' }}
+                />
+              </div>
             </div>
             )}
           </section>

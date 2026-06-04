@@ -7,6 +7,7 @@ export interface Env {
 	SUPABASE_ANON_KEY: string;
 	GOOGLE_CLIENT_ID: string;
 	GOOGLE_CLIENT_SECRET: string;
+	TURNSTILE_SECRET_KEY: string;
 }
 
 // Very basic nanoid equivalent since nanoid is ESM only and might be tricky in pure workers sometimes, 
@@ -62,7 +63,7 @@ export default {
 
 		if (url.pathname === '/api/shorten' && request.method === 'POST') {
 			try {
-				const { url: targetUrl, alias } = await request.json<{ url: string; alias?: string }>();
+				const { url: targetUrl, alias, turnstileToken } = await request.json<{ url: string; alias?: string; turnstileToken?: string }>();
 
 				// Validate URL
 				let parsedUrl;
@@ -115,6 +116,40 @@ export default {
 					}
 					// Increment Usage
 					await env.LINKS.put(monthKey, (currentUsage + 1).toString());
+				} else {
+					// --- Turnstile Verification (Unauthenticated Users) ---
+					if (!turnstileToken) {
+						return new Response(JSON.stringify({ error: 'Security check missing' }), { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+					}
+					
+					const clientIp = request.headers.get('cf-connecting-ip') || 'unknown';
+					
+					const turnstileData = new FormData();
+					turnstileData.append('secret', env.TURNSTILE_SECRET_KEY);
+					turnstileData.append('response', turnstileToken);
+					turnstileData.append('remoteip', clientIp);
+
+					const turnstileRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+						method: 'POST',
+						body: turnstileData
+					});
+					const turnstileOutcome: any = await turnstileRes.json();
+					if (!turnstileOutcome.success) {
+						return new Response(JSON.stringify({ error: 'Security check failed. Please try again.' }), { status: 403, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+					}
+
+					// --- IP Rate Limiting (Unauthenticated Users) ---
+					if (clientIp !== 'unknown') {
+						const ipKey = `rate_limit:${clientIp}`;
+						const ipUsageStr = await env.LINKS.get(ipKey);
+						const ipUsage = ipUsageStr ? parseInt(ipUsageStr, 10) : 0;
+						
+						if (ipUsage >= 5) {
+							return new Response(JSON.stringify({ error: 'Rate limit exceeded. Please wait 60 seconds.' }), { status: 429, headers: { 'Content-Type': 'application/json', ...corsHeaders } });
+						}
+						
+						await env.LINKS.put(ipKey, (ipUsage + 1).toString(), { expirationTtl: 60 });
+					}
 				}
 				const createdAt = new Date().toISOString();
 				const linkData = { targetUrl: parsedUrl.toString(), createdAt, clicks: 0, userId };
