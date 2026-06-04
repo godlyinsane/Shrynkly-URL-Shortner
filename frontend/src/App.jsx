@@ -8,6 +8,7 @@ import { Routes, Route, useLocation, Link as RouterLink, useNavigate, Navigate, 
 import FAQ from './pages/FAQ';
 import About from './pages/About';
 import Disclaimer from './pages/Disclaimer';
+import TermsOfService from './pages/TermsOfService';
 import HowItWorks from './pages/HowItWorks';
 import Dashboard from './pages/Dashboard';
 import AllLinks from './pages/AllLinks';
@@ -582,6 +583,7 @@ function App() {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/about" element={<About />} />
           <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/dashboard/links" element={<AllLinks />} />
@@ -615,8 +617,8 @@ function App() {
             <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-6">Legal</h4>
             <ul className="space-y-4 text-sm text-gray-300">
               <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
               <li><RouterLink to="/disclaimer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">Disclaimer</RouterLink></li>
+              <li><RouterLink to="/terms-of-service" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">Terms of Service</RouterLink></li>
               <li><button onClick={() => window.dispatchEvent(new CustomEvent('openCookieSettings'))} className="hover:text-white transition-colors">Cookie Settings</button></li>
             </ul>
           </div>
