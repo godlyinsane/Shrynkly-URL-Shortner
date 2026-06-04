@@ -133,9 +133,9 @@ Open `http://localhost:5173` to view it in the browser.
 
 ## 🤝 Contributing
 
-We simply love contributors! ❤️
+Contributors are everything to us! ❤️
 
-Shrynkly is an open-source project, and we want to make it the best URL shortener on the web. Whether you're fixing a bug, improving the docs, or adding a brand new tool, your help is welcome.
+Shrynkly is open-source and community-driven, and together we're building the best URL shortener on the web. Big or small, every contribution you bring to the table makes a real difference.
 
 ### How to Contribute
 
@@ -147,7 +147,7 @@ Shrynkly is an open-source project, and we want to make it the best URL shortene
 6. Push to the branch (`git push origin feat/AmazingFeature`).
 7. Open a **Pull Request**.
 
-> **Note**: We treat documentation as a first-class citizen. If you see a typo or a way to improve the docs, please submit a PR!
+> **Note**: Docs are frustrating. If you see something off, please just fix it and submit a PR, you'll be saving someone a headache.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
