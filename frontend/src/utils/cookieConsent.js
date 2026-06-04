@@ -4,7 +4,6 @@ const DEFAULT_CONSENT = {
   necessary: true, // Always true
   analytics: false,
   functional: false,
-  marketing: false,
   timestamp: null,
 };
 
@@ -63,7 +62,6 @@ class CookieConsentManager {
     this.setPreferences({
       analytics: true,
       functional: true,
-      marketing: true,
     });
   }
 
@@ -71,7 +69,6 @@ class CookieConsentManager {
     this.setPreferences({
       analytics: false,
       functional: false,
-      marketing: false,
     });
   }
 
@@ -81,10 +78,6 @@ class CookieConsentManager {
 
   hasFunctional() {
     return this.getPreferences().functional === true;
-  }
-
-  hasMarketing() {
-    return this.getPreferences().marketing === true;
   }
 }
 

@@ -161,12 +161,6 @@ export default function CookieConsent() {
                   checked={preferences.functional}
                   onChange={() => handleToggle('functional')}
                 />
-                <ToggleItem 
-                  title="Marketing"
-                  desc="Used to track visitors across websites to display relevant advertisements. (Optional)"
-                  checked={preferences.marketing}
-                  onChange={() => handleToggle('marketing')}
-                />
               </div>
 
               <div className="p-6 border-t border-gray-100 dark:border-white/5 bg-gray-50 dark:bg-[#0a0a0a] flex flex-col sm:flex-row gap-3">
