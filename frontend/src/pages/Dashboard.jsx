@@ -97,6 +97,20 @@ export default function Dashboard() {
         }
       }
 
+      // Merge optimistic UI cache (solves KV eventual consistency)
+      const pendingStr = sessionStorage.getItem('pendingLinks');
+      if (pendingStr) {
+        const pending = JSON.parse(pendingStr);
+        pending.forEach(pLink => {
+          if (!fetchedLinks.some(f => f.shortCode === pLink.shortCode || (f.targetUrl && pLink.originalUrl && f.targetUrl === pLink.originalUrl))) {
+            fetchedLinks.unshift({
+              ...pLink,
+              targetUrl: pLink.originalUrl || pLink.targetUrl
+            });
+          }
+        });
+      }
+
       setLinks(fetchedLinks.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)));
       setLoadingLinks(false);
     };

@@ -179,6 +179,16 @@ function App() {
       // Only store on device (localStorage) for anonymous users!
       if (!session?.user) {
         addLink(newLink);
+      } else {
+        // Optimistic UI cache for logged in users (solves KV eventual consistency delay)
+        const pending = JSON.parse(sessionStorage.getItem('pendingLinks') || '[]');
+        pending.unshift({
+          shortCode: newLink.id,
+          originalUrl: newLink.originalUrl,
+          createdAt: newLink.createdAt,
+          clicks: 0
+        });
+        sessionStorage.setItem('pendingLinks', JSON.stringify(pending));
       }
       setUrl('');
       setAlias('');
