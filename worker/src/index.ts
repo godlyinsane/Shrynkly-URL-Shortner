@@ -107,8 +107,8 @@ export default {
 					const currentUsageStr = await env.LINKS.get(monthKey);
 					let currentUsage = currentUsageStr ? parseInt(currentUsageStr, 10) : 0;
 					
-					if (currentUsage >= 50) {
-						return new Response(JSON.stringify({ error: 'Monthly limit reached (50/50). Wait for the 1st of next month.' }), {
+					if (currentUsage >= 100) {
+						return new Response(JSON.stringify({ error: 'Monthly limit reached (100/100). Wait for the 1st of next month.' }), {
 							status: 429,
 							headers: { 'Content-Type': 'application/json', ...corsHeaders },
 						});

@@ -204,7 +204,7 @@ export default function Dashboard() {
   }
 
   // Plan Limits
-  const linkLimit = 50;
+  const linkLimit = 100;
   const progressPercent = Math.min((linksUsed / linkLimit) * 100, 100);
   const activeLinksArray = links.filter(link => !link.deleted);
   const totalClicks = activeLinksArray.reduce((sum, link) => sum + (link.clicks || 0), 0);
