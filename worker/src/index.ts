@@ -124,7 +124,7 @@ export default {
 				if (!userId) {
 					expirationTtl = 259200; // 3 days for anonymous
 				} else {
-					expirationTtl = 604800; // 7 days for logged-in free users
+					expirationTtl = 2592000; // 30 days for logged-in free users
 				}
 				const putOptions = expirationTtl ? { expirationTtl } : {};
 				
@@ -173,12 +173,12 @@ export default {
 				const linksStr = await env.LINKS.get(userLinksKey);
 				const allLinks = linksStr ? JSON.parse(linksStr) : [];
 				
-				// Filter out links that have physically expired from KV (7 days old for free tier)
+				// Filter out links that have physically expired from KV (30 days old for free tier)
 				const now = new Date().getTime();
 				
 				const activeLinks = allLinks.filter((link: any) => {
 					const age = now - new Date(link.createdAt).getTime();
-					return age < 604800000; // 7 days in ms
+					return age < 2592000000; // 30 days in ms
 				});
 				
 				// If we filtered out dead links, update the KV array asynchronously so it doesn't grow forever

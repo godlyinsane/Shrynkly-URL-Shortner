@@ -227,7 +227,7 @@ export default function Dashboard() {
               Shrynk a new <span className="text-blue-500">URL</span>
             </h1>
             <p className="text-gray-400 text-sm md:text-base">
-              Paste any long link below. Free plan links expire in 7 days and include click tracking + a static QR code.
+              Paste any long link below. Links expire in 30 days and include click tracking + a dynamic QR code.
             </p>
 
             <form onSubmit={handleShorten} className="mt-8 flex flex-col gap-4">
@@ -289,7 +289,7 @@ export default function Dashboard() {
                 <Clock size={16} className="text-gray-600 group-hover:text-purple-400 transition-colors" />
               </div>
               <div>
-                <p className="text-4xl font-bold">7d</p>
+                <p className="text-4xl font-bold">30d</p>
                 <p className="text-xs text-gray-500 mt-2">Before expiration</p>
               </div>
             </motion.div>
@@ -330,7 +330,7 @@ export default function Dashboard() {
                           {window.location.host}/{link.shortCode}
                         </a>
                         <span className="text-[10px] px-2 py-0.5 rounded bg-white/10 text-gray-400">
-                          Expires in 7d
+                          Expires in 30d
                         </span>
                       </div>
                       <p className="text-xs text-gray-500 truncate" title={link.targetUrl}>{link.targetUrl}</p>
