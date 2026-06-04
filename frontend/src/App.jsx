@@ -22,7 +22,7 @@ function RedirectHandler() {
   
   useEffect(() => {
     // If it's a known frontend route that somehow slipped through, don't redirect
-    const knownRoutes = ['faq', 'pricing', 'about', 'disclaimer', 'how-it-works', 'dashboard', 'not-found'];
+    const knownRoutes = ['faq', 'about', 'disclaimer', 'how-it-works', 'dashboard', 'not-found'];
     if (knownRoutes.includes(shortCode)) return;
 
     const resolveLink = async () => {

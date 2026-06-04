@@ -253,16 +253,14 @@ export default function Dashboard() {
                       <>Shrynk it <ArrowUpRight size={16} /></>
                     )}
                   </button>
-
+              </div>
             </form>
           </div>
         </motion.div>
 
-        {/* MIDDLE ROW: Stats & Plan */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {/* MIDDLE ROW: Stats */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           
-          {/* 3 Quick Stats (Span 3) */}
-          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-6">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#111111] border border-white/10 rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors cursor-default group">
               <div className="flex justify-between items-start mb-6">
                 <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase">Total Clicks</h3>
@@ -291,43 +289,10 @@ export default function Dashboard() {
                 <Clock size={16} className="text-gray-600 group-hover:text-purple-400 transition-colors" />
               </div>
               <div>
-                <p className="text-4xl font-bold">{isPro ? '1y' : '7d'}</p>
+                <p className="text-4xl font-bold">7d</p>
                 <p className="text-xs text-gray-500 mt-2">Before expiration</p>
               </div>
             </motion.div>
-          </div>
-
-          {/* Plan Usage Card (Span 1) */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="lg:col-span-1 bg-[#111111] border border-white/10 hover:border-white/20 transition-colors rounded-3xl p-6 flex flex-col justify-between group">
-            <div className="flex justify-between items-start mb-6">
-              <div>
-                <h3 className="text-xs font-semibold text-gray-500 tracking-wider uppercase mb-1">{isPro ? 'Pro Plan' : 'Free Plan'}</h3>
-                <p className="text-sm font-medium text-white">Monthly usage</p>
-              </div>
-              {!isPro && (
-                <button onClick={() => navigate('/pricing')} className="text-xs flex items-center gap-1 text-blue-400 bg-blue-500/10 hover:bg-blue-500/20 px-2 py-1 rounded-md transition-colors">
-                  <ArrowUpRight size={12} /> Upgrade
-                </button>
-              )}
-            </div>
-            
-            <div>
-              <div className="flex items-baseline gap-1 mb-3">
-                <span className="text-4xl font-bold">{linksUsed}</span>
-                <span className="text-gray-500 text-sm">/ {linkLimit} links</span>
-              </div>
-              <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div 
-                  className={`h-full rounded-full transition-all duration-500 ${progressPercent > 90 ? 'bg-red-500' : 'bg-blue-500'}`}
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-              <p className="text-[10px] text-gray-500 mt-3">
-                Resets on the 1st of every month.
-              </p>
-            </div>
-          </motion.div>
-
         </div>
 
         {/* BOTTOM ROW: Recent Links */}
@@ -418,7 +383,7 @@ export default function Dashboard() {
               )}
             </div>
           </motion.div>
-
+        </div>
 
       </main>
 
