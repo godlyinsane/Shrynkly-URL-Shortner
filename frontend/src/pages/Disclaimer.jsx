@@ -44,11 +44,12 @@ export default function Disclaimer() {
             <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 leading-relaxed space-y-2 ml-4">
               <li>Phishing, malware distribution, or spamming.</li>
               <li>Hosting or linking to illegal content, copyright infringement, or hate speech.</li>
-              <li>Links intended to deceive or harm users.</li>
+              <li>Attempting to bypass our Cloudflare Turnstile human-verification checks.</li>
+              <li>Circumventing the 100-link monthly cap or dynamic guest rate-limits.</li>
               <li>Creating spam accounts or utilizing automated bots to abuse our platform.</li>
             </ul>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
-              Shrynkly reserves the right to monitor, disable, or delete any shortened URL, and to terminate, block, or take any other necessary action against user accounts suspected of spam or abuse at our sole discretion, without prior notice.
+              Shrynkly reserves the absolute right to monitor, disable, or delete any shortened URL, and to permanently ban IP addresses or accounts suspected of abuse without prior notice.
             </p>
           </Section>
 
@@ -60,6 +61,19 @@ export default function Disclaimer() {
               In no event shall Shrynkly or its creators be liable for any direct, indirect, incidental, or consequential damages arising out of the use or inability to use our service, or from the content accessed through our shortened links.
             </p>
           </Section>
+
+          <Section icon={<FileText size={24} />} title="4. Service Limits & Data Retention">
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              Shrynkly is a 100% free tool maintained by a solo developer. To ensure the platform remains fast and viable for everyone, we enforce strict automated data retention policies:
+            </p>
+            <ul className="list-disc list-inside text-gray-600 dark:text-gray-400 leading-relaxed space-y-2 ml-4 mb-4">
+              <li><strong>Guest Links:</strong> Automatically and permanently deleted after 3 days.</li>
+              <li><strong>Authenticated Links:</strong> Automatically and permanently deleted after 30 consecutive days of receiving zero clicks.</li>
+            </ul>
+            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+              We make no guarantees regarding the permanent persistence of any generated link. We reserve the right to prune the database at any time to maintain system performance.
+            </p>
+          </Section>
         </div>
         
         <div className="mt-16 pt-8 border-t border-gray-200 dark:border-white/10 text-center">
@@ -67,7 +81,7 @@ export default function Disclaimer() {
             Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-            If you need to report a malicious link, please contact our support team.
+            If you need to report a malicious link, please reach out via our <a href="/contact" className="text-black dark:text-white underline hover:no-underline font-medium">Contact Page</a>.
           </p>
         </div>
       </div>
