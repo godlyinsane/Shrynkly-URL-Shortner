@@ -10,6 +10,7 @@ import About from './pages/About';
 import Disclaimer from './pages/Disclaimer';
 import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import Contact from './pages/Contact';
 import HowItWorks from './pages/HowItWorks';
 import Dashboard from './pages/Dashboard';
 import AllLinks from './pages/AllLinks';
@@ -586,6 +587,7 @@ function App() {
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/dashboard/links" element={<AllLinks />} />
@@ -628,8 +630,8 @@ function App() {
           <div>
             <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-6">Company</h4>
             <ul className="space-y-4 text-sm text-gray-300">
-              <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Support</a></li>
+              <li><RouterLink to="/contact" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">Contact</RouterLink></li>
+              <li><RouterLink to="/faq" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">FAQs</RouterLink></li>
               <li><RouterLink to="/about" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">About</RouterLink></li>
             </ul>
           </div>
