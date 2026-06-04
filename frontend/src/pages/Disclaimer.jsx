@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { AlertTriangle, Shield, Link as LinkIcon, FileText } from 'lucide-react';
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Disclaimer() {
   // Scroll to top on mount
@@ -80,15 +81,16 @@ export default function Disclaimer() {
           <p className="text-base text-gray-600 dark:text-gray-400 mb-6">
             If you need to report a malicious link, please reach out to our support team.
           </p>
-          <motion.a 
-            href="/contact" 
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-            className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white dark:bg-white dark:text-black font-bold rounded-xl mb-8 shadow-md"
-          >
-            Contact Support
-          </motion.a>
+          <Link to="/contact" className="mb-8 inline-block">
+            <motion.div 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white dark:bg-white dark:text-black font-bold rounded-xl shadow-md"
+            >
+              Contact Support
+            </motion.div>
+          </Link>
           <p className="text-sm text-gray-400 dark:text-gray-500">
             Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
