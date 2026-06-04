@@ -1,9 +1,7 @@
 <a id="readme-top"></a>
 <br />
 <div align="center">
-  <a href="https://shrynkly.vercel.app">
-    <img src="frontend/public/logo.png" alt="Logo" width="80" height="80">
-  </a>
+  <a href="https://shrynkly.vercel.app"><img src="frontend/public/logo.png" alt="Logo" width="80" height="80"></a>
 
   <h3 align="center">Shrynkly</h3>
 
@@ -27,12 +25,8 @@
   </p>
   
   <p align="center">
-    <a href="https://opensource.org/licenses/MIT">
-      <img src="https://img.shields.io/badge/LICENSE-MIT-97ca00?style=for-the-badge&labelColor=555555" alt="License" />
-    </a>
-    <a href="https://github.com/thepriyanshbhatt/Shortly-URL-Shortner/pulls">
-      <img src="https://img.shields.io/badge/PRS-WELCOME-97ca00?style=for-the-badge&labelColor=555555" alt="PRs Welcome" />
-    </a>
+    <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/LICENSE-MIT-97ca00?style=for-the-badge&labelColor=555555" alt="License" /></a>
+    <a href="https://github.com/thepriyanshbhatt/Shortly-URL-Shortner/pulls"><img src="https://img.shields.io/badge/PRS-WELCOME-97ca00?style=for-the-badge&labelColor=555555" alt="PRs Welcome" /></a>
   </p>
 </div>
 
@@ -169,18 +163,10 @@ Everything you need to know about the project structure and governance.
 I'd love to hear your feedback or discuss potential collaborations!
 
 <p align="center">
-  <a href="https://github.com/thepriyanshbhatt">
-    <img src="https://skillicons.dev/icons?i=github" alt="GitHub" />
-  </a>
-  <a href="https://linkedin.com/in/thepriyanshbhatt">
-    <img src="https://skillicons.dev/icons?i=linkedin" alt="LinkedIn" />
-  </a>
-  <a href="https://x.com/itspriyanshdev">
-    <img src="https://skillicons.dev/icons?i=twitter" alt="Twitter" />
-  </a>
-  <a href="mailto:priyanshbhatt.dev@gmail.com">
-    <img src="https://skillicons.dev/icons?i=gmail" alt="Gmail" />
-  </a>
+  <a href="https://github.com/thepriyanshbhatt"><img src="https://skillicons.dev/icons?i=github" alt="GitHub" /></a>
+  <a href="https://linkedin.com/in/thepriyanshbhatt"><img src="https://skillicons.dev/icons?i=linkedin" alt="LinkedIn" /></a>
+  <a href="https://x.com/itspriyanshdev"><img src="https://skillicons.dev/icons?i=twitter" alt="Twitter" /></a>
+  <a href="mailto:priyanshbhatt.dev@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" alt="Gmail" /></a>
 </p>
 
 ---
