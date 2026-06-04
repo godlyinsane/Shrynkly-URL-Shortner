@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, ArrowRight, Check, Copy, QrCode, Zap, History, Trash2, Scissors, Globe, Layers, Shield, Clock, Sun, Moon, BarChart2, LayoutDashboard, Smartphone, Ban } from 'lucide-react';
+import { Link, ArrowRight, Check, Copy, QrCode, Zap, History, Trash2, Scissors, Globe, Layers, Shield, Clock, Sun, Moon, BarChart2, LayoutDashboard, Smartphone, Ban, Gift } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { Turnstile } from '@marsidev/react-turnstile';
@@ -510,12 +510,12 @@ function App() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: <Scissors size={20} />, title: 'Instant link shortening', desc: 'Paste any URL to instantly create a secure short link. No account required.' },
-              { icon: <QrCode size={20} />, title: 'QR Codes On The Go', desc: 'Instantly generate and download a clean, high-resolution QR code for every link you shrink.' },
-              { icon: <BarChart2 size={20} />, title: 'Click tracking', desc: 'Monitor your link performance with real-time click tracking and analytics.' },
+              { icon: <Scissors size={20} />, title: 'Instant shortening', desc: 'Paste any URL to instantly create a secure short link. No account required.' },
+              { icon: <QrCode size={20} />, title: 'Instant QR Codes', desc: 'Every short link automatically generates a clean, high-resolution QR code on the fly.' },
               { icon: <LayoutDashboard size={20} />, title: 'Link dashboard', desc: 'Manage all your links in one central hub. Copy, share, or delete anytime.' },
               { icon: <Smartphone size={20} />, title: 'Works on any device', desc: 'Fully responsive design lets you manage your links seamlessly on any device.' },
-              { icon: <Ban size={20} />, title: '100% Free. Zero Ads.', desc: 'No paywalls, no premium tiers, and zero hidden fees. Enjoy a pure, ad-free experience forever.' },
+              { icon: <Gift size={20} />, title: '100% Free', desc: 'No paywalls, no premium tiers, and zero hidden fees. Everything is completely free forever.' },
+              { icon: <Ban size={20} />, title: 'Zero Ads', desc: 'Enjoy a pure, distraction-free experience. We will never show you ads or popups.' },
             ].map((feature, i) => (
               <div key={i} className="bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-[1.5rem] p-8 hover:border-gray-400 dark:hover:border-white/30 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl dark:hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] group cursor-pointer shadow-sm dark:shadow-none">
                 <div className="w-12 h-12 bg-gray-50 dark:bg-[#1a1a1a] border border-black/10 dark:border-white/10 rounded-xl flex items-center justify-center text-black dark:text-white mb-6 group-hover:scale-110 transition-transform duration-300">
