@@ -12,6 +12,13 @@
   html {
     scroll-behavior: smooth;
   }
+  
+  *, ::before, ::after {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+  
   body {
     @apply antialiased overflow-x-hidden m-0 p-0 bg-white text-black dark:bg-[#0a0a0a] dark:text-white;
   }
