@@ -5,7 +5,6 @@ import { QRCodeSVG } from 'qrcode.react';
 import { useLinkStore } from './stores/useLinkStore';
 import { Routes, Route, useLocation, Link as RouterLink, useNavigate, Navigate, useParams } from 'react-router-dom';
 import FAQ from './pages/FAQ';
-import Pricing from './pages/Pricing';
 import About from './pages/About';
 import Disclaimer from './pages/Disclaimer';
 import HowItWorks from './pages/HowItWorks';
@@ -218,7 +217,6 @@ function App() {
             ) : (
               <a href="/#why" onClick={handleWhyClick} className="px-3 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors">Why Shrynkly</a>
             )}
-            <RouterLink to="/pricing" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="px-3 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors">Pricing</RouterLink>
             <RouterLink to="/about" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="px-3 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors">About</RouterLink>
           </nav>
           <div className="flex items-center gap-2 sm:gap-4">
@@ -557,7 +555,6 @@ function App() {
             </motion.main>
           } />
           <Route path="/faq" element={<FAQ />} />
-          <Route path="/pricing" element={<Pricing />} />
           <Route path="/about" element={<About />} />
           <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/how-it-works" element={<HowItWorks />} />
@@ -586,7 +583,6 @@ function App() {
             <ul className="space-y-4 text-sm text-gray-300">
               <li><a href="/#features" className="hover:text-white transition-colors">Features</a></li>
               <li><RouterLink to="/how-it-works" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">How It Works</RouterLink></li>
-              <li><RouterLink to="/pricing" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">Pricing</RouterLink></li>
             </ul>
           </div>
           

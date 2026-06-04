@@ -1,5 +1,4 @@
 import jwt from '@tsndr/cloudflare-worker-jwt';
-import Stripe from 'stripe';
 
 export interface Env {
 	LINKS: KVNamespace;
@@ -8,8 +7,6 @@ export interface Env {
 	SUPABASE_ANON_KEY: string;
 	GOOGLE_CLIENT_ID: string;
 	GOOGLE_CLIENT_SECRET: string;
-	STRIPE_SECRET_KEY: string;
-	STRIPE_WEBHOOK_SECRET: string;
 }
 
 // Very basic nanoid equivalent since nanoid is ESM only and might be tricky in pure workers sometimes, 
@@ -105,22 +102,19 @@ export default {
 				
 				// --- Rate Limiting Logic ---
 				if (userId) {
-					const plan = await env.LINKS.get(`plan:${userId}`);
-					if (plan !== 'pro') {
-						const date = new Date();
-						const monthKey = `usage:${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}:${userId}`;
-						const currentUsageStr = await env.LINKS.get(monthKey);
-						let currentUsage = currentUsageStr ? parseInt(currentUsageStr, 10) : 0;
-						
-						if (currentUsage >= 50) {
-							return new Response(JSON.stringify({ error: 'Monthly limit reached (50/50). Wait for the 1st of next month or upgrade to Pro.' }), {
-								status: 429,
-								headers: { 'Content-Type': 'application/json', ...corsHeaders },
-							});
-						}
-						// Increment Usage
-						await env.LINKS.put(monthKey, (currentUsage + 1).toString());
+					const date = new Date();
+					const monthKey = `usage:${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}:${userId}`;
+					const currentUsageStr = await env.LINKS.get(monthKey);
+					let currentUsage = currentUsageStr ? parseInt(currentUsageStr, 10) : 0;
+					
+					if (currentUsage >= 50) {
+						return new Response(JSON.stringify({ error: 'Monthly limit reached (50/50). Wait for the 1st of next month.' }), {
+							status: 429,
+							headers: { 'Content-Type': 'application/json', ...corsHeaders },
+						});
 					}
+					// Increment Usage
+					await env.LINKS.put(monthKey, (currentUsage + 1).toString());
 				}
 				const createdAt = new Date().toISOString();
 				const linkData = { targetUrl: parsedUrl.toString(), createdAt, clicks: 0, userId };
@@ -130,10 +124,7 @@ export default {
 				if (!userId) {
 					expirationTtl = 259200; // 3 days for anonymous
 				} else {
-					const plan = await env.LINKS.get(`plan:${userId}`);
-					if (plan !== 'pro') {
-						expirationTtl = 604800; // 7 days for logged-in free users
-					}
+					expirationTtl = 604800; // 7 days for logged-in free users
 				}
 				const putOptions = expirationTtl ? { expirationTtl } : {};
 				
@@ -183,12 +174,9 @@ export default {
 				const allLinks = linksStr ? JSON.parse(linksStr) : [];
 				
 				// Filter out links that have physically expired from KV (7 days old for free tier)
-				const plan = await env.LINKS.get(`plan:${userId}`);
-				const isPro = plan === 'pro';
 				const now = new Date().getTime();
 				
 				const activeLinks = allLinks.filter((link: any) => {
-					if (isPro) return true;
 					const age = now - new Date(link.createdAt).getTime();
 					return age < 604800000; // 7 days in ms
 				});
@@ -272,182 +260,6 @@ export default {
 					status: 500,
 					headers: { 'Content-Type': 'application/json', ...corsHeaders },
 				});
-			}
-		}
-
-		// Edit User Link (Pro Only)
-		if (url.pathname.startsWith('/api/links/') && request.method === 'PUT') {
-			try {
-				const shortCode = url.pathname.split('/').pop();
-				if (!shortCode) return new Response('Bad Request', { status: 400, headers: corsHeaders });
-
-				const { userId, error: authError } = await verifyAuth(request);
-				if (!userId) {
-					return new Response(JSON.stringify({ error: `Unauthorized: ${authError}` }), {
-						status: 401,
-						headers: { 'Content-Type': 'application/json', ...corsHeaders },
-					});
-				}
-
-				// Check if user is Pro
-				const plan = await env.LINKS.get(`plan:${userId}`);
-				if (plan !== 'pro') {
-					return new Response(JSON.stringify({ error: 'Editing links requires a Pro plan' }), {
-						status: 403,
-						headers: { 'Content-Type': 'application/json', ...corsHeaders },
-					});
-				}
-
-				const { targetUrl } = await request.json<{ targetUrl: string }>();
-				if (!targetUrl) {
-					return new Response(JSON.stringify({ error: 'Target URL is required' }), { status: 400, headers: corsHeaders });
-				}
-				
-				// Validate new URL
-				let parsedUrl;
-				try {
-					parsedUrl = new URL(targetUrl);
-					if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') throw new Error('Invalid protocol');
-				} catch {
-					return new Response(JSON.stringify({ error: 'Invalid URL' }), { status: 400, headers: corsHeaders });
-				}
-
-				const linkDataStr = await env.LINKS.get(shortCode);
-				if (!linkDataStr) {
-					return new Response(JSON.stringify({ error: 'Not Found' }), { status: 404, headers: corsHeaders });
-				}
-
-				let linkData;
-				try {
-					linkData = JSON.parse(linkDataStr);
-					if (linkData.userId !== userId) {
-						return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
-					}
-				} catch {
-					return new Response(JSON.stringify({ error: 'Legacy links cannot be edited' }), { status: 400, headers: corsHeaders });
-				}
-
-				// 1. Update in KV
-				linkData.targetUrl = parsedUrl.toString();
-				// Since Pro never expires, we don't need expirationTtl on PUT.
-				await env.LINKS.put(shortCode, JSON.stringify(linkData));
-
-				// 2. Update in user's link history array
-				const userLinksKey = `user_links:${userId}`;
-				const linksStr = await env.LINKS.get(userLinksKey);
-				if (linksStr) {
-					let userLinks = JSON.parse(linksStr);
-					const index = userLinks.findIndex((l: any) => l.shortCode === shortCode);
-					if (index !== -1) {
-						userLinks[index].targetUrl = parsedUrl.toString();
-						await env.LINKS.put(userLinksKey, JSON.stringify(userLinks));
-					}
-				}
-
-				return new Response(JSON.stringify({ success: true, targetUrl: parsedUrl.toString() }), {
-					headers: { 'Content-Type': 'application/json', ...corsHeaders },
-				});
-			} catch (e) {
-				return new Response(JSON.stringify({ error: 'Internal Server Error' }), {
-					status: 500,
-					headers: { 'Content-Type': 'application/json', ...corsHeaders },
-				});
-			}
-		}
-
-		// Stripe Checkout Session Create
-		if (url.pathname === '/api/create-stripe-checkout' && request.method === 'POST') {
-			try {
-				const { userId, error: authError } = await verifyAuth(request);
-				if (!userId) {
-					return new Response(JSON.stringify({ error: `Unauthorized: ${authError}` }), { status: 401, headers: corsHeaders });
-				}
-
-				if (!env.STRIPE_SECRET_KEY) {
-					return new Response(JSON.stringify({ error: 'Stripe keys are not configured' }), { status: 500, headers: corsHeaders });
-				}
-
-				const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
-					apiVersion: '2024-06-20' as any // Use default compatible version
-				});
-
-				const origin = request.headers.get('origin') || 'http://localhost:5173';
-
-				const session = await stripe.checkout.sessions.create({
-					payment_method_types: ['card'],
-					line_items: [
-						{
-							price_data: {
-								currency: 'usd',
-								product_data: {
-									name: 'Shrynkly Pro',
-									description: '1,000 links/mo, deep analytics, and password-protected links',
-								},
-								unit_amount: 499, // $4.99
-								recurring: {
-									interval: 'month',
-								},
-							},
-							quantity: 1,
-						},
-					],
-					mode: 'subscription',
-					success_url: `${origin}/dashboard?success=true`,
-					cancel_url: `${origin}/pricing?canceled=true`,
-					client_reference_id: userId,
-				});
-
-				return new Response(JSON.stringify({ url: session.url }), {
-					headers: { 'Content-Type': 'application/json', ...corsHeaders },
-				});
-			} catch (e: any) {
-				console.error(e);
-				return new Response(JSON.stringify({ error: e.message || 'Internal Server Error' }), { status: 500, headers: corsHeaders });
-			}
-		}
-
-		// Stripe Webhook
-		if (url.pathname === '/api/stripe-webhook' && request.method === 'POST') {
-			try {
-				if (!env.STRIPE_SECRET_KEY || !env.STRIPE_WEBHOOK_SECRET) {
-					return new Response('Stripe secrets not configured', { status: 500 });
-				}
-
-				const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
-					apiVersion: '2024-06-20' as any
-				});
-
-				const signature = request.headers.get('stripe-signature');
-				if (!signature) {
-					return new Response('Missing stripe signature', { status: 400 });
-				}
-
-				const body = await request.text();
-
-				let event;
-				try {
-					event = await stripe.webhooks.constructEventAsync(body, signature, env.STRIPE_WEBHOOK_SECRET);
-				} catch (err: any) {
-					console.error(`Webhook signature verification failed: ${err.message}`);
-					return new Response(`Webhook Error: ${err.message}`, { status: 400 });
-				}
-
-				if (event.type === 'checkout.session.completed') {
-					const session = event.data.object as Stripe.Checkout.Session;
-					const userId = session.client_reference_id;
-					
-					if (userId) {
-						console.log(`Payment successful for user ${userId}. Upgrading to Pro.`);
-						await env.LINKS.put(`plan:${userId}`, 'pro');
-					} else {
-						console.error('No client_reference_id found in session.');
-					}
-				}
-
-				return new Response(JSON.stringify({ received: true }), { status: 200 });
-			} catch (e: any) {
-				console.error(`Webhook error: ${e.message}`);
-				return new Response('Internal Server Error', { status: 500 });
 			}
 		}
 
