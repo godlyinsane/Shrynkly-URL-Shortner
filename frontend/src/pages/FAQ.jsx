@@ -9,23 +9,23 @@ const faqCategories = [
     items: [
       {
         question: "What is Shrynkly?",
-        answer: "Shrynkly is a lightning-fast, privacy-first URL shortener. We help you take long, unwieldy links and turn them into short, manageable URLs that you can easily share."
+        answer: "Shrynkly is a lightning-fast, privacy-first URL shortener designed for speed and simplicity. We help you take long, unwieldy links and turn them into short, manageable URLs instantly."
       },
       {
         question: "Is it really 100% free?",
-        answer: "Yes! Our core URL shortening features are completely free to use. We don't require an account or credit card for basic usage. We also offer Premium and Enterprise tiers for users who need advanced features like custom domains and analytics."
+        answer: "Yes! The entire platform is completely free to use. There are no paid tiers, no premium plans, and absolutely no ads on the site."
       },
       {
         question: "Do I need to create an account?",
-        answer: "No, you can start shortening links instantly without signing up. However, creating a free account lets you view your link history, access basic analytics, and manage your links across devices."
+        answer: "No, you can start shortening links instantly as a guest without signing up. However, creating a free account lets you view your link history, access analytics, and manage your active links."
       },
       {
         question: "How long do the links last?",
-        answer: "As a guest, your free links expire in 3 days to keep our system fast and clean. If you create a free account, your links will last for 7 days. If you need links that last forever, you can upgrade to our Pro or Enterprise plans."
+        answer: "To keep our database fast and optimized, guest links expire after 3 days. For logged-in users, links remain active indefinitely but will be automatically pruned if they receive zero clicks for 30 consecutive days."
       },
       {
         question: "How many links can I shorten?",
-        answer: "Free users can shorten up to 50 links per month. If you need more capacity, our Pro plan allows up to 1,000 links per month, and our Enterprise plan offers unlimited shortening."
+        answer: "To prevent abuse and maintain service quality, authenticated users can shorten up to 100 links per month. Guest users are subject to dynamic rate limits."
       }
     ]
   },
@@ -34,20 +34,20 @@ const faqCategories = [
     title: "Privacy & Security",
     items: [
       {
-        question: "Do you track my data?",
-        answer: "No. Privacy is our top priority. Shrynkly processes your links locally where possible, and we do not sell or harvest your data. Any analytics we provide are strictly for your own use."
+        question: "Do you use cookies or track my data?",
+        answer: "No. Shrynkly is completely cookie-free and tracking-free. We do not collect Personally Identifiable Information (PII) or serve ads. We only log anonymous click data (like country and referrers) to provide you with link analytics."
       },
       {
-        question: "Is it safe to click a Shrynkly link?",
-        answer: "Yes. Every URL is thoroughly scanned using multiple threat-detection databases to ensure it doesn't lead to malware or phishing sites."
+        question: "How do you handle spam and abuse?",
+        answer: "We use Cloudflare Turnstile for invisible human verification and Cloudflare Workers KV for aggressive, low-latency rate limiting. This stops bots and spammers without affecting real users."
       },
       {
         question: "Can anyone see the analytics for my shortened links?",
-        answer: "No, your link analytics (like click counts and locations) are completely private and only accessible to you from your personal dashboard."
+        answer: "No, your link analytics are completely private and only accessible to you from your personal dashboard when you are logged in."
       },
       {
         question: "What happens to my data if I delete my account?",
-        answer: "We adhere strictly to data minimization principles. If you choose to delete your account, all associated links, history, and analytics data are permanently removed from our servers."
+        answer: "If you delete your account, all your shortened links, analytics, and associated data are instantly and permanently wiped from our database."
       }
     ]
   },
@@ -56,16 +56,16 @@ const faqCategories = [
     title: "Troubleshooting",
     items: [
       {
-        question: "Why is my link not working?",
-        answer: "If a link isn't working, it may have expired (guest links expire after 3 days, free account links after 7 days) or the original destination URL may no longer exist. Try generating a new link."
+        question: "Why did my link stop working?",
+        answer: "If a link stopped working, it was likely pruned by our auto-cleanup system (3 days for guests, 30 days of inactivity for users) or it was banned for violating our anti-abuse policy."
       },
       {
         question: "I lost my short link, can I retrieve it?",
-        answer: "If you shortened the link while logged in, you can easily find it in your dashboard history. If you were using the tool as a guest and cleared your browser cache, the link cannot be retrieved."
+        answer: "If you shortened the link while logged in, you can easily find it in your dashboard history. If you were using the tool as a guest, the link cannot be retrieved once you leave the page."
       },
       {
-        question: "How do I edit a dynamic QR code?",
-        answer: "Dynamic QR codes are available on the Pro and Enterprise plans. You can edit the destination URL from your dashboard without having to generate or print a new QR code."
+        question: "Why am I getting rate limited?",
+        answer: "Rate limits are in place to ensure platform stability. If you're a guest, try creating a free account. If you're logged in, you've likely hit the 100-link monthly cap."
       }
     ]
   }
