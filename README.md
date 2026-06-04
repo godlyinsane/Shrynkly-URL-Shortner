@@ -68,6 +68,17 @@ We use the absolute latest web technologies to deliver native-like performance i
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+## 🌟 Current Version (v1.0.0)
+
+Shrynkly is currently live in production! Here is what is packed into our **v1.0.0** release:
+
+* **Seamless Link Proxying:** Real-time Vercel-to-Cloudflare redirects.
+* **Authentication Pipeline:** Supabase Google OAuth fully integrated.
+* **Bento-Box UI:** High-contrast, hyper-premium dashboard with Framer Motion physics.
+* **Global Privacy Compliance:** Robust legal documentation and strict anti-abuse rate limiting.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ## 🚀 Getting Started
 
 To get a local copy up and running, follow these simple steps.
@@ -150,5 +161,17 @@ Everything you need to know about the project structure and governance.
 * 🗺️ Roadmap - Future plans and vision.
 * 🛡️ Security Policy - Reporting vulnerabilities.
 * 🆘 Support - Where to get help.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## 📞 Connect With Me
+
+**Priyansh Bhatt** 
+
+Whether you have a question, want to collaborate on a project, or just want to say hi, my inbox is always open!
+
+* 🐙 **GitHub:** [@thepriyanshbhatt](https://github.com/thepriyanshbhatt)
+* 𝕏 **Twitter/X:** [@itspriyanshdev](https://x.com/itspriyanshdev)
+* ✉️ **Email:** [priyanshbhatt.dev@gmail.com](mailto:priyanshbhatt.dev@gmail.com)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
