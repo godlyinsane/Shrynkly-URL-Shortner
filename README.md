@@ -164,14 +164,25 @@ Everything you need to know about the project structure and governance.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## 📞 Connect With Me
+## 📱 Connect with Me
 
-**Priyansh Bhatt** 
+I'd love to hear your feedback or discuss potential collaborations!
 
-Whether you have a question, want to collaborate on a project, or just want to say hi, my inbox is always open!
+<p align="center">
+  <a href="https://github.com/thepriyanshbhatt">
+    <img src="https://skillicons.dev/icons?i=github" alt="GitHub" />
+  </a>
+  <a href="https://linkedin.com/in/thepriyanshbhatt">
+    <img src="https://skillicons.dev/icons?i=linkedin" alt="LinkedIn" />
+  </a>
+  <a href="https://x.com/itspriyanshdev">
+    <img src="https://skillicons.dev/icons?i=twitter" alt="Twitter" />
+  </a>
+  <a href="mailto:priyanshbhatt.dev@gmail.com">
+    <img src="https://skillicons.dev/icons?i=gmail" alt="Gmail" />
+  </a>
+</p>
 
-* 🐙 **GitHub:** [@thepriyanshbhatt](https://github.com/thepriyanshbhatt)
-* 𝕏 **Twitter/X:** [@itspriyanshdev](https://x.com/itspriyanshdev)
-* ✉️ **Email:** [priyanshbhatt.dev@gmail.com](mailto:priyanshbhatt.dev@gmail.com)
+---
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<p align="center">Built with ❤️ by <strong>Priyansh Bhatt</strong></p>
