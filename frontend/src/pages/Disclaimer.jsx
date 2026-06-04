@@ -77,9 +77,9 @@ export default function Disclaimer() {
 
 function Section({ icon, title, children }) {
   return (
-    <section className="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-white/10 rounded-3xl p-8 md:p-10 transition-colors">
+    <section className="bg-gray-50 dark:bg-[#111] border border-black/10 dark:border-white/20 rounded-3xl p-8 md:p-10 transition-colors">
       <div className="flex items-center gap-4 mb-6">
-        <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center flex-shrink-0 border border-gray-200 dark:border-white/20">
+        <div className="w-12 h-12 bg-white dark:bg-white/10 text-black dark:text-white rounded-xl flex items-center justify-center flex-shrink-0 border border-black/10 dark:border-white/20">
           {icon}
         </div>
         <h2 className="text-2xl font-bold text-black dark:text-white tracking-tight">{title}</h2>
