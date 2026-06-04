@@ -260,14 +260,16 @@ export default {
 					return new Response(JSON.stringify({ error: 'Not Found' }), { status: 404, headers: corsHeaders });
 				}
 
-				// Optional: Ensure the link belongs to the user
+				// Ensure the link belongs to the user
 				try {
 					const linkData = JSON.parse(linkDataStr);
 					if (linkData.userId !== userId) {
 						return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
 					}
 				} catch {
-					// Legacy link format parsing
+					// It's a legacy link (raw string without ownership data)
+					// No one should be able to delete anonymous/legacy links
+					return new Response(JSON.stringify({ error: 'Forbidden: Cannot delete legacy or anonymous links' }), { status: 403, headers: corsHeaders });
 				}
 
 				// 1. Delete from KV
