@@ -1,96 +1,179 @@
 <div align="center">
-  <br />
-  <h1>🔗 Shrynkly</h1>
-  <p>
-    <strong>A premium, high-performance URL shortening platform designed for speed, privacy, and simplicity.</strong><br>
-    <em>100% Free. No Ads. No Bullshit.</em>
-  </p>
-  <br />
 
-  <!-- Badges -->
-  <p>
-    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Cloudflare Workers" />
-    <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
-  </p>
+# ⚡ Shrynkly
+
+*Long URLs were a mistake. Shrynkly fixes that.*
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-shrynkly.vercel.app-1A1A1A?style=for-the-badge&logo=vercel)](https://shrynkly.vercel.app)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Version](https://img.shields.io/badge/version-v1.0.0-success.svg?style=for-the-badge)]()
+<!-- TODO: Add GitHub Last Commit badge once repo is public -->
+[![Last Commit](https://img.shields.io/github/last-commit/thepriyanshbhatt/Shortly-URL-Shortner?style=for-the-badge&color=orange)](https://github.com/thepriyanshbhatt/Shortly-URL-Shortner)
+
 </div>
 
 ---
+
+## 🚀 Overview
+
+**Shrynkly** is a lightning-fast, highly-optimized, and privacy-first URL shortener. Built with a modern edge-computing architecture, it takes long, unwieldy links and instantly transforms them into short, manageable URLs—without compromising your data or bombarding you with ads. 
+
+Zero tracking. Zero cookies. 100% Free.
+
+## 🛠️ Tech Stack
+
+<div align="center">
+
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=blue)
+<br>
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
+
+</div>
 
 ## ✨ Features
 
-- ⚡ **Blazing Fast Edge Routing:** Built on Cloudflare Workers and KV for global, millisecond-latency redirects.
-- 🔒 **Privacy-First Architecture:** Zero Personally Identifiable Information (PII) collected. No marketing trackers. No cookies.
-- 🛡️ **Enterprise-Grade Anti-Abuse:** Integrated Cloudflare Turnstile human-verification and aggressive KV-based rate limiting (100 links/month).
-- 🎨 **Premium Aesthetic UI:** A beautifully crafted, responsive dark-mode interface powered by TailwindCSS and Framer Motion.
-- 🗑️ **Aggressive Auto-Pruning:** Links self-destruct after 3 days (anonymous) or 30 days of inactivity (authenticated) to maintain peak database performance.
-- 🔑 **Seamless Authentication:** Secure magic-link and OAuth logins powered by Supabase.
+- **⚡ Blazing Fast Edge Redirects:** Cloudflare Workers handle redirects at the edge for sub-millisecond latency globally.
+- **🔒 Privacy First:** No marketing cookies, no hidden tracking, and no PII harvesting.
+- **📱 Responsive & Animated UI:** Buttery-smooth transitions and bouncy spring physics powered by Framer Motion.
+- **🛡️ Anti-Abuse Protection:** Invisible Cloudflare Turnstile human-verification and aggressive KV rate-limiting.
+- **🔗 Link Dashboard:** Authenticated users can manage links, view click analytics, and easily copy/delete active URLs.
+- **📱 Instant QR Codes:** Every shortened link automatically generates a crisp, high-resolution QR code.
+- **🧹 Auto-Pruning:** Links are automatically deleted after 3 days (guests) or 30 days of inactivity (users) to keep the database hyper-optimized.
 
----
+## 🌟 Current Version (v1.0.0)
 
-## 🏗️ Architecture
+Shrynkly is currently live in production! The v1.0.0 release includes:
+- Seamless Vercel-to-Cloudflare proxy architecture
+- Supabase Authentication (Google OAuth) integration
+- Complete rebranding and high-contrast Bento-box UI implementation
+- Robust legal documentation and global privacy compliance updates
 
-Shrynkly utilizes a highly optimized "Vercel-to-Cloudflare" proxy architecture:
-1. **Frontend (Vercel):** Hosts the static React/Vite SPA. Intercepts all `/[shortCode]` routes dynamically.
-2. **Backend (Cloudflare Workers):** Vercel transparently proxies the short code to our Cloudflare Worker API.
-3. **Database (Supabase):** The Worker queries Supabase, updates analytics, and returns the destination URL instantly.
+## 📸 Screenshots
 
----
+<!-- TODO: Replace the placeholder URLs below with actual screenshot links of your app -->
+| Landing Page | User Dashboard |
+|:---:|:---:|
+| <img src="https://via.placeholder.com/600x400?text=Landing+Page+Screenshot" alt="Landing Page" width="400" /> | <img src="https://via.placeholder.com/600x400?text=Dashboard+Screenshot" alt="Dashboard" width="400" /> |
 
-## 🚀 Quick Start
+## ⚙️ Getting Started
+
+To get a local copy up and running, follow these simple steps.
 
 ### Prerequisites
-- Node.js 18+
+- Node.js (v18+)
+- npm or pnpm
 - Supabase account (for database/auth)
-- Cloudflare account (for Workers/KV)
+- Cloudflare account (for Workers/KV/Turnstile)
 
 ### Installation
 
-1. **Clone the repository:**
+1. **Clone the repo**
    ```bash
-   git clone https://github.com/thepriyanshbhatt/Shrynkly-URL-Shortner.git
-   cd Shrynkly-URL-Shortner
+   git clone https://github.com/thepriyanshbhatt/Shortly-URL-Shortner.git
+   cd Shortly-URL-Shortner
    ```
 
-2. **Setup the Frontend:**
+2. **Install NPM packages (Frontend)**
    ```bash
    cd frontend
    npm install
-   # Create a .env file and add your VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+   ```
+
+3. **Install NPM packages (Backend / Cloudflare Worker)**
+   ```bash
+   cd ../backend
+   npm install
+   ```
+
+4. **Set up environment variables**
+   Duplicate `.env.example` to `.env` in both the `frontend` and `backend` directories and fill in your keys.
+
+5. **Run the development server**
+   ```bash
+   # In the frontend directory
    npm run dev
    ```
 
-3. **Deploy the Worker:**
-   ```bash
-   cd ../worker
-   npm install
-   # Authenticate with Cloudflare
-   npx wrangler login
-   # Deploy to the edge
-   npx wrangler deploy
-   ```
+## 🔑 Environment Variables
 
----
+To run this project, you will need to add the following environment variables.
 
-## 📜 Legal & Compliance
+**Frontend (`frontend/.env`)**
+| Variable | Description |
+| :--- | :--- |
+| `VITE_API_URL` | URL of your Cloudflare Worker backend |
+| `VITE_SUPABASE_URL` | Your Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Your Supabase anonymous API key |
 
-Transparency is at our core. Shrynkly is fully compliant with modern privacy standards:
-- [Terms of Service](./frontend/src/pages/TermsOfService.jsx)
-- [Privacy Policy](./frontend/src/pages/PrivacyPolicy.jsx)
-- [Disclaimer](./frontend/src/pages/Disclaimer.jsx)
+**Backend (`backend/.dev.vars`)**
+| Variable | Description |
+| :--- | :--- |
+| `SUPABASE_URL` | Your Supabase project URL |
+| `SUPABASE_SERVICE_KEY` | Your Supabase Service Role key |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret key |
 
----
+## 📁 Project Structure
 
-## 👨‍💻 Author
+```text
+Shortly-URL-Shortner/
+├── frontend/                 # React + Vite SPA
+│   ├── src/
+│   │   ├── components/       # Reusable UI components
+│   │   ├── context/          # React context (Auth)
+│   │   ├── pages/            # Page-level components
+│   │   ├── stores/           # Zustand global state
+│   │   ├── utils/            # Helper functions
+│   │   ├── App.jsx           # Main routing & layout
+│   │   └── index.css         # Tailwind directives & global styles
+│   └── package.json
+└── backend/                  # Cloudflare Workers
+    ├── src/
+    │   └── index.js          # Main worker entry point
+    ├── wrangler.toml         # Cloudflare config
+    └── package.json
+```
 
-**Priyansh Bhatt**
+## 📡 API Reference
+
+| Method | Endpoint | Description | Auth Required |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/shorten` | Creates a new short URL. Accepts `url`, `alias` (optional), and `turnstileToken`. | No (Guest allowed) |
+| `GET` | `/api/resolve/:shortCode` | Resolves a short code to the original URL and registers a click. | No |
+| `GET` | `/api/links` | Fetches all links belonging to the authenticated user. | Yes |
+| `DELETE`| `/api/links/:id` | Deletes a specific link. | Yes |
+
+## 🤝 Contributing
+
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+## 🙏 Acknowledgements
+
+- [Lucide Icons](https://lucide.dev/)
+- [Framer Motion](https://www.framer.com/motion/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Vercel](https://vercel.com)
+- [Cloudflare](https://cloudflare.com)
+
+## 📞 Contact
+
+**Priyansh Bhatt** 
 - GitHub: [@thepriyanshbhatt](https://github.com/thepriyanshbhatt)
-- Contact: priyanshbhatt.dev@gmail.com
+- Twitter/X: [@itspriyanshdev](https://x.com/itspriyanshdev)
+- Email: [priyanshbhatt.dev@gmail.com](mailto:priyanshbhatt.dev@gmail.com)
 
----
-
-<div align="center">
-  <sub>Built with ❤️ for a faster web.</sub>
-</div>
+Project Link: [https://github.com/thepriyanshbhatt/Shortly-URL-Shortner](https://github.com/thepriyanshbhatt/Shortly-URL-Shortner)
