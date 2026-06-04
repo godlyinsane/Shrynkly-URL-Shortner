@@ -511,7 +511,7 @@ function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { icon: <Scissors size={20} />, title: 'Instant link shortening', desc: 'Paste any URL to instantly create a secure short link. No account required.' },
-              { icon: <QrCode size={20} />, title: 'QR code for every link', desc: 'Every short link automatically generates a downloadable QR code on the fly.' },
+              { icon: <QrCode size={20} />, title: 'QR Codes On The Go', desc: 'Instantly generate and download a clean, high-resolution QR code for every link you shrink.' },
               { icon: <BarChart2 size={20} />, title: 'Click tracking', desc: 'Monitor your link performance with real-time click tracking and analytics.' },
               { icon: <LayoutDashboard size={20} />, title: 'Link dashboard', desc: 'Manage all your links in one central hub. Copy, share, or delete anytime.' },
               { icon: <Smartphone size={20} />, title: 'Works on any device', desc: 'Fully responsive design lets you manage your links seamlessly on any device.' },
