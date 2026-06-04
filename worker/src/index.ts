@@ -1,4 +1,5 @@
 import jwt from '@tsndr/cloudflare-worker-jwt';
+import Stripe from 'stripe';
 
 export interface Env {
 	LINKS: KVNamespace;
@@ -7,8 +8,8 @@ export interface Env {
 	SUPABASE_ANON_KEY: string;
 	GOOGLE_CLIENT_ID: string;
 	GOOGLE_CLIENT_SECRET: string;
-	RAZORPAY_KEY_ID: string;
-	RAZORPAY_KEY_SECRET: string;
+	STRIPE_SECRET_KEY: string;
+	STRIPE_WEBHOOK_SECRET: string;
 }
 
 // Very basic nanoid equivalent since nanoid is ESM only and might be tricky in pure workers sometimes, 
@@ -354,104 +355,99 @@ export default {
 			}
 		}
 
-		// Razorpay Create Order
-		if (url.pathname === '/api/create-order' && request.method === 'POST') {
+		// Stripe Checkout Session Create
+		if (url.pathname === '/api/create-stripe-checkout' && request.method === 'POST') {
 			try {
 				const { userId, error: authError } = await verifyAuth(request);
 				if (!userId) {
 					return new Response(JSON.stringify({ error: `Unauthorized: ${authError}` }), { status: 401, headers: corsHeaders });
 				}
 
-				if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) {
-					return new Response(JSON.stringify({ error: 'Razorpay keys are not configured on the server.' }), { status: 500, headers: corsHeaders });
+				if (!env.STRIPE_SECRET_KEY) {
+					return new Response(JSON.stringify({ error: 'Stripe keys are not configured' }), { status: 500, headers: corsHeaders });
 				}
 
-				// Create an order via Razorpay REST API
-				const authString = btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
-				
-				const response = await fetch('https://api.razorpay.com/v1/orders', {
-					method: 'POST',
-					headers: {
-						'Content-Type': 'application/json',
-						'Authorization': `Basic ${authString}`
-					},
-					body: JSON.stringify({
-						amount: 41500, // ₹415.00 in paise
-						currency: 'INR',
-						receipt: `receipt_${userId}_${Date.now()}`
-					})
+				const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
+					apiVersion: '2024-06-20' as any // Use default compatible version
 				});
 
-				if (!response.ok) {
-					const errText = await response.text();
-					console.error('Razorpay Error:', errText);
-					return new Response(JSON.stringify({ error: 'Failed to create order with Razorpay' }), { status: 500, headers: corsHeaders });
-				}
+				const origin = request.headers.get('origin') || 'http://localhost:5173';
 
-				const orderData: any = await response.json();
-				
-				return new Response(JSON.stringify({ 
-					order_id: orderData.id,
-					amount: orderData.amount,
-					currency: orderData.currency,
-					key_id: env.RAZORPAY_KEY_ID
-				}), {
+				const session = await stripe.checkout.sessions.create({
+					payment_method_types: ['card'],
+					line_items: [
+						{
+							price_data: {
+								currency: 'usd',
+								product_data: {
+									name: 'Shrynkly Pro',
+									description: '1,000 links/mo, deep analytics, and password-protected links',
+								},
+								unit_amount: 499, // $4.99
+								recurring: {
+									interval: 'month',
+								},
+							},
+							quantity: 1,
+						},
+					],
+					mode: 'subscription',
+					success_url: `${origin}/dashboard?success=true`,
+					cancel_url: `${origin}/pricing?canceled=true`,
+					client_reference_id: userId,
+				});
+
+				return new Response(JSON.stringify({ url: session.url }), {
 					headers: { 'Content-Type': 'application/json', ...corsHeaders },
 				});
-			} catch (e) {
-				return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500, headers: corsHeaders });
+			} catch (e: any) {
+				console.error(e);
+				return new Response(JSON.stringify({ error: e.message || 'Internal Server Error' }), { status: 500, headers: corsHeaders });
 			}
 		}
 
-		// Razorpay Verify Payment
-		if (url.pathname === '/api/verify-payment' && request.method === 'POST') {
+		// Stripe Webhook
+		if (url.pathname === '/api/stripe-webhook' && request.method === 'POST') {
 			try {
-				const { userId, error: authError } = await verifyAuth(request);
-				if (!userId) {
-					return new Response(JSON.stringify({ error: `Unauthorized: ${authError}` }), { status: 401, headers: corsHeaders });
+				if (!env.STRIPE_SECRET_KEY || !env.STRIPE_WEBHOOK_SECRET) {
+					return new Response('Stripe secrets not configured', { status: 500 });
 				}
 
-				if (!env.RAZORPAY_KEY_SECRET) {
-					return new Response(JSON.stringify({ error: 'Razorpay secret not configured' }), { status: 500, headers: corsHeaders });
-				}
-
-				const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await request.json<{
-					razorpay_order_id: string;
-					razorpay_payment_id: string;
-					razorpay_signature: string;
-				}>();
-
-				if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-					return new Response(JSON.stringify({ error: 'Missing payment details' }), { status: 400, headers: corsHeaders });
-				}
-
-				// Verify Signature using Web Crypto API
-				const text = `${razorpay_order_id}|${razorpay_payment_id}`;
-				const enc = new TextEncoder();
-				const key = await crypto.subtle.importKey(
-					'raw',
-					enc.encode(env.RAZORPAY_KEY_SECRET),
-					{ name: 'HMAC', hash: 'SHA-256' },
-					false,
-					['sign']
-				);
-				const signatureBuffer = await crypto.subtle.sign('HMAC', key, enc.encode(text));
-				const generatedSignature = Array.from(new Uint8Array(signatureBuffer))
-					.map((b) => b.toString(16).padStart(2, '0'))
-					.join('');
-
-				if (generatedSignature !== razorpay_signature) {
-					return new Response(JSON.stringify({ error: 'Invalid payment signature' }), { status: 400, headers: corsHeaders });
-				}
-
-				// Signature is valid, upgrade the user!
-				await env.LINKS.put(`plan:${userId}`, 'pro');
-
-				return new Response(JSON.stringify({ success: true }), {
-					headers: { 'Content-Type': 'application/json', ...corsHeaders },
+				const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
+					apiVersion: '2024-06-20' as any
 				});
-			} catch (e) {
-				return new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500, headers: corsHeaders });
+
+				const signature = request.headers.get('stripe-signature');
+				if (!signature) {
+					return new Response('Missing stripe signature', { status: 400 });
+				}
+
+				const body = await request.text();
+
+				let event;
+				try {
+					event = await stripe.webhooks.constructEventAsync(body, signature, env.STRIPE_WEBHOOK_SECRET);
+				} catch (err: any) {
+					console.error(`Webhook signature verification failed: ${err.message}`);
+					return new Response(`Webhook Error: ${err.message}`, { status: 400 });
+				}
+
+				if (event.type === 'checkout.session.completed') {
+					const session = event.data.object as Stripe.Checkout.Session;
+					const userId = session.client_reference_id;
+					
+					if (userId) {
+						console.log(`Payment successful for user ${userId}. Upgrading to Pro.`);
+						await env.LINKS.put(`plan:${userId}`, 'pro');
+					} else {
+						console.error('No client_reference_id found in session.');
+					}
+				}
+
+				return new Response(JSON.stringify({ received: true }), { status: 200 });
+			} catch (e: any) {
+				console.error(`Webhook error: ${e.message}`);
+				return new Response('Internal Server Error', { status: 500 });
 			}
 		}
 

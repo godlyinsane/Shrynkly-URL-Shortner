@@ -13,20 +13,6 @@ export default function Pricing() {
     window.scrollTo(0, 0);
   }, []);
 
-  const loadRazorpayScript = () => {
-    return new Promise((resolve) => {
-      if (window.Razorpay) {
-        resolve(true);
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-      script.onload = () => resolve(true);
-      script.onerror = () => resolve(false);
-      document.body.appendChild(script);
-    });
-  };
-
   const handleCheckout = async () => {
     if (!user) {
       alert('Please sign in first to upgrade to Pro!');
@@ -36,20 +22,13 @@ export default function Pricing() {
 
     setLoading(true);
     try {
-      const isScriptLoaded = await loadRazorpayScript();
-      if (!isScriptLoaded) {
-        alert('Failed to load payment gateway. Please check your connection.');
-        setLoading(false);
-        return;
-      }
-
       const headers = { 'Content-Type': 'application/json' };
       if (session?.access_token) {
         headers['Authorization'] = `Bearer ${session.access_token}`;
       }
 
       const apiUrl = import.meta.env.VITE_API_URL || '';
-      const res = await fetch(`${apiUrl}/api/create-order`, {
+      const res = await fetch(`${apiUrl}/api/create-stripe-checkout`, {
         method: 'POST',
         headers
       });
@@ -61,60 +40,14 @@ export default function Pricing() {
         return;
       }
 
-      const { order_id, amount, currency, key_id } = await res.json();
-
-      const options = {
-        key: key_id,
-        amount: amount,
-        currency: currency,
-        name: 'Shrynkly',
-        description: 'Shrynkly Pro Subscription',
-        order_id: order_id,
-        handler: async function (response) {
-          try {
-            const verifyRes = await fetch(`${apiUrl}/api/verify-payment`, {
-              method: 'POST',
-              headers,
-              body: JSON.stringify({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
-              })
-            });
-
-            if (verifyRes.ok) {
-              alert('Payment successful! You are now a Pro user.');
-              navigate('/dashboard');
-            } else {
-              const err = await verifyRes.json();
-              alert(err.error || 'Payment verification failed');
-            }
-          } catch (e) {
-            console.error(e);
-            alert('Payment verification failed');
-          }
-        },
-        prefill: {
-          name: user.user_metadata?.full_name || '',
-          email: user.email || ''
-        },
-        theme: {
-          color: '#2563eb'
-        }
-      };
-
-      const rzp = new window.Razorpay(options);
-      rzp.on('payment.failed', function (response) {
-        console.error(response.error);
-        alert(response.error.description);
-      });
+      const { url } = await res.json();
       
-      rzp.open();
+      // Redirect to Stripe's hosted checkout page
+      window.location.href = url;
 
     } catch (err) {
       console.error(err);
       alert('An unexpected error occurred. Please try again.');
-    } finally {
       setLoading(false);
     }
   };
