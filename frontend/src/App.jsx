@@ -100,6 +100,30 @@ function App() {
     }
   };
 
+  const handleFeaturesClick = (e) => {
+    e.preventDefault();
+    if (location.pathname !== '/') {
+      navigate('/');
+      let attempts = 0;
+      const tryScroll = setInterval(() => {
+        const element = document.getElementById('features');
+        if (element) {
+          clearInterval(tryScroll);
+          setTimeout(() => {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }, 150);
+        }
+        attempts++;
+        if (attempts > 20) clearInterval(tryScroll);
+      }, 50);
+    } else {
+      const element = document.getElementById('features');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   const handleLogoClick = (e) => {
     if (location.pathname === '/') {
       e.preventDefault();
@@ -232,9 +256,7 @@ function App() {
             </RouterLink>
           </div>
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600 dark:text-gray-400">
-            {user && (
-              <RouterLink to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="px-3 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors">Home</RouterLink>
-            )}
+            <RouterLink to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="px-3 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors">Home</RouterLink>
             <a href="/#why" onClick={handleWhyClick} className="px-3 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors">Why Shrynkly</a>
             <RouterLink to="/about" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="px-3 py-1.5 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 hover:text-black dark:hover:text-white transition-colors">About</RouterLink>
           </nav>
@@ -367,6 +389,7 @@ function App() {
                     whileTap={{ scale: 0.95 }}
                     transition={{ type: "spring", stiffness: 400, damping: 10 }}
                     href="#features" 
+                    onClick={handleFeaturesClick}
                     className="btn-white w-full sm:w-auto"
                   >
                     Explore Features
@@ -639,7 +662,7 @@ function App() {
           <div>
             <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-6">Product</h4>
             <ul className="space-y-4 text-sm text-gray-300">
-              <li><a href="/#features" className="hover:text-white transition-colors">Features</a></li>
+              <li><a href="/#features" onClick={handleFeaturesClick} className="hover:text-white transition-colors">Features</a></li>
               <li><RouterLink to="/how-it-works" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="hover:text-white transition-colors">How It Works</RouterLink></li>
             </ul>
           </div>
