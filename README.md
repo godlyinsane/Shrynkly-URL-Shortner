@@ -175,4 +175,6 @@ I'd love to hear your feedback or discuss potential collaborations!
 
 If you find Shrynkly useful, you can support its development by scanning the PhonePe QR code below:
 
-![Donate via PhonePe](phonepe-qr.png)
+<p align="center">
+  <img src="phonepe-qr.png" alt="Donate via PhonePe" width="250" />
+</p>
