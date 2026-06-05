@@ -172,3 +172,9 @@ I'd love to hear your feedback or discuss potential collaborations!
 ---
 
 <p align="center">Built with ❤️ by <strong>Priyansh Bhatt</strong></p>
+
+## ?? Supporting the Project
+
+If you find Shrynkly useful, you can support its development by scanning the PhonePe QR code below:
+
+![Donate via PhonePe](phonepe-qr.png)
