@@ -1,0 +1,9 @@
+# This file is used to specify who owns what code in the repository.
+# When a pull request is opened, these owners are automatically requested for review.
+
+# Global owner (Fallback for everything)
+*       @nooblyxmad
+
+# Specific directories can have specific owners
+# /src/app/     @nooblyxmad
+# /public/      @nooblyxmad
