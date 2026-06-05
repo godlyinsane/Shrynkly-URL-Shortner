@@ -133,8 +133,7 @@ Shrynkly is open-source and community-driven, and together we're building the be
 
 ### How to Contribute
 
-1. Read our Contributing Guidelines (It's short, we promise!).
-2. Check the Roadmap to see what we're planning.
+1. Read our [Contributing Guidelines](CONTRIBUTING.md) (It's short, we promise!).
 3. Pick an issue or propose a new feature.
 4. Fork the repo and create your branch (`git checkout -b feat/AmazingFeature`).
 5. Commit your changes (`git commit -m 'feat: Add some AmazingFeature'`).
@@ -149,12 +148,11 @@ Shrynkly is open-source and community-driven, and together we're building the be
 
 Everything you need to know about the project structure and governance.
 
-* 📖 Contributing Guide - How to set up and contribute.
-* ⚖️ Code of Conduct - Our pledge for a healthy community.
-* 📝 Changelog - History of changes (We are at v1.0.0!).
-* 🗺️ Roadmap - Future plans and vision.
-* 🛡️ Security Policy - Reporting vulnerabilities.
-* 🆘 Support - Where to get help.
+* 📖 [Contributing Guide](CONTRIBUTING.md) - How to set up and contribute.
+* ⚖️ [Code of Conduct](CODE_OF_CONDUCT.md) - Our pledge for a healthy community.
+* 📝 [Changelog](CHANGELOG.md) - History of changes (We are at v1.0.0!).
+* 🛡️ [Security Policy](SECURITY.md) - Reporting vulnerabilities.
+* 🆘 [Support](SUPPORT.md) - Where to get help.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -173,7 +171,7 @@ I'd love to hear your feedback or discuss potential collaborations!
 
 <p align="center">Built with ❤️ by <strong>Priyansh Bhatt</strong></p>
 
-## ?? Supporting the Project
+## ❤️ Supporting the Project
 
 If you find Shrynkly useful, you can support its development by scanning the PhonePe QR code below:
 
