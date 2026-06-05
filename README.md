@@ -25,8 +25,8 @@
   </p>
   
   <p align="center">
-    <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/LICENSE-MIT-97ca00?style=for-the-badge&labelColor=555555" alt="License" /></a>
-    <a href="https://github.com/thepriyanshbhatt/Shortly-URL-Shortner/pulls"><img src="https://img.shields.io/badge/PRS-WELCOME-97ca00?style=for-the-badge&labelColor=555555" alt="PRs Welcome" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-GPL--3.0-97ca00?style=for-the-badge&labelColor=555555" alt="License" /></a>
+    <a href="https://github.com/thepriyanshbhatt/Shortly-URL-Shortner/pulls"><img src="https://img.shields.io/badge/PRs-Welcome-97ca00?style=for-the-badge&labelColor=555555" alt="PRs Welcome" /></a>
   </p>
 </div>
 
