@@ -167,10 +167,6 @@ I'd love to hear your feedback or discuss potential collaborations!
   <a href="mailto:priyanshbhatt.dev@gmail.com"><img src="https://skillicons.dev/icons?i=gmail" alt="Gmail" /></a>
 </p>
 
----
-
-<p align="center">Built with ❤️ by <strong>Priyansh Bhatt</strong></p>
-
 ## ❤️ Supporting the Project
 
 If you find Shrynkly useful, you can support its development by scanning the PhonePe QR code below:
@@ -178,3 +174,7 @@ If you find Shrynkly useful, you can support its development by scanning the Pho
 <p align="center">
   <img src="phonepe-qr.png" alt="Donate via PhonePe" width="250" />
 </p>
+
+---
+
+<p align="center">Built with ❤️ by <strong>Priyansh Bhatt</strong></p>
