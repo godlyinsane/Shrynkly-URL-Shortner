@@ -133,12 +133,12 @@ Shrynkly is open-source and community-driven, and together we're building the be
 
 ### How to Contribute
 
-1. Read our [Contributing Guidelines](CONTRIBUTING.md) (It's short, we promise!).
-3. Pick an issue or propose a new feature.
-4. Fork the repo and create your branch (`git checkout -b feat/AmazingFeature`).
-5. Commit your changes (`git commit -m 'feat: Add some AmazingFeature'`).
-6. Push to the branch (`git push origin feat/AmazingFeature`).
-7. Open a **Pull Request**.
+1. Start by reviewing our [Contributing Guidelines](CONTRIBUTING.md) to understand our workflow.
+2. Find an open issue that interests you, or open a new one to propose an idea.
+3. Fork the repository and create a feature branch (`git checkout -b feature/your-idea-name`).
+4. Make your changes and commit them cleanly (`git commit -m 'feat: implement your idea'`).
+5. Push your branch to your fork (`git push origin feature/your-idea-name`).
+6. Submit a **Pull Request** and we'll review it together!
 
 > **Note**: Docs are frustrating. If you see something off, please just fix it and submit a PR, you'll be saving someone a headache.
 
