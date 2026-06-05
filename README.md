@@ -146,13 +146,13 @@ Shrynkly is open-source and community-driven, and together we're building the be
 
 ## 📚 Documentation Index
 
-Everything you need to know about the project structure and governance.
+Everything you need to navigate our project structure and community governance.
 
-* 📖 [Contributing Guide](CONTRIBUTING.md) - How to set up and contribute.
-* ⚖️ [Code of Conduct](CODE_OF_CONDUCT.md) - Our pledge for a healthy community.
-* 📝 [Changelog](CHANGELOG.md) - History of changes (We are at v1.0.0!).
-* 🛡️ [Security Policy](SECURITY.md) - Reporting vulnerabilities.
-* 🆘 [Support](SUPPORT.md) - Where to get help.
+* 📖 [Contributing Guidelines](CONTRIBUTING.md) - Learn how you can help build Shrynkly.
+* ⚖️ [Community Standards](CODE_OF_CONDUCT.md) - Our commitment to an inclusive and welcoming environment.
+* 📝 [Version History](CHANGELOG.md) - Track our progress and latest feature drops.
+* 🛡️ [Security Protocol](SECURITY.md) - How we handle data protection and vulnerability reports.
+* 🆘 [Get Support](SUPPORT.md) - Need help or have a question? Reach out to us here.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
