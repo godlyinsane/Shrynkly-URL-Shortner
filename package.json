@@ -11,8 +11,8 @@
     "url": "git+https://github.com/thepriyanshbhatt/Shortly-URL-Shortner.git"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Priyansh Bhatt",
+  "license": "GPL-3.0",
   "type": "commonjs",
   "bugs": {
     "url": "https://github.com/thepriyanshbhatt/Shortly-URL-Shortner/issues"
