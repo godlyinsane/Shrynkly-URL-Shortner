@@ -347,7 +347,7 @@ export default function Dashboard() {
             <div className="flex justify-between items-start mb-6 gap-4">
               <div>
                 <h3 className="font-medium text-gray-900 dark:text-white text-lg">Recent links</h3>
-                <p className="text-xs text-gray-500 mt-1">Links can't be edited after creation.<br />Re-shrynk if needed.</p>
+                <p className="text-xs text-gray-500 mt-1">Links can't be edited after creation. <br className="block sm:hidden" />Re-shrynk if needed.</p>
               </div>
               <button onClick={() => navigate('/dashboard/links')} className="text-sm font-medium text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:underline transition-colors mt-1 whitespace-nowrap">
                 View all
