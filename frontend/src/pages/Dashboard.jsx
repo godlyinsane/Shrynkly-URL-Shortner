@@ -344,23 +344,23 @@ export default function Dashboard() {
           
           {/* Recent Links List */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="w-full bg-white dark:bg-[#111111] border border-black/15 dark:border-white/10 hover:border-black/30 dark:hover:border-white/20 transition-all rounded-3xl p-6 flex flex-col min-h-[400px] group shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-lg dark:shadow-none dark:hover:shadow-none">
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex justify-between items-start mb-6 gap-4">
               <div>
                 <h3 className="font-medium text-gray-900 dark:text-white text-lg">Recent links</h3>
                 <p className="text-xs text-gray-500 mt-1">Links can't be edited after creation. Re-shrynk if needed.</p>
               </div>
-              <button onClick={() => navigate('/dashboard/links')} className="text-xs text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:underline transition-colors">
+              <button onClick={() => navigate('/dashboard/links')} className="text-sm font-medium text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:underline transition-colors mt-1 whitespace-nowrap">
                 View all
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto pr-2 custom-scrollbar space-y-2">
+            <div className="flex-1 flex flex-col overflow-y-auto pr-2 custom-scrollbar space-y-2">
               {loadingLinks ? (
-                <div className="h-full flex items-center justify-center">
+                <div className="flex-1 flex items-center justify-center min-h-[200px]">
                   <div className="w-6 h-6 border-2 border-gray-200 border-t-black dark:border-white/20 dark:border-t-white rounded-full animate-spin" />
                 </div>
               ) : activeLinksArray.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-gray-500">
+                <div className="flex-1 flex flex-col items-center justify-center text-gray-500 min-h-[200px]">
                   <LinkIcon size={32} className="mb-4 opacity-50" />
                   <p className="text-sm">No active links found.</p>
                 </div>
