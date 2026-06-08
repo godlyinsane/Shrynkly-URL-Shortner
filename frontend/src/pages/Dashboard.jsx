@@ -257,8 +257,8 @@ export default function Dashboard() {
             <form onSubmit={handleShorten} className="mt-8 flex flex-col gap-4">
               
               {/* Main URL Input Pill */}
-              <div className="flex items-center bg-gray-50 dark:bg-[#1a1a1a] border border-black/15 dark:border-white/10 rounded-full p-2 focus-within:border-black dark:focus-within:border-white/30 focus-within:ring-4 focus-within:ring-black/10 dark:focus-within:ring-white/5 transition-all">
-                <div className="pl-4 pr-2 text-gray-500">
+              <div className="flex items-center gap-2 bg-gray-50 dark:bg-[#1a1a1a] border border-black/15 dark:border-white/10 rounded-full p-2 focus-within:border-black dark:focus-within:border-white/30 focus-within:ring-4 focus-within:ring-black/10 dark:focus-within:ring-white/5 transition-all">
+                <div className="pl-2 md:pl-4 text-gray-500">
                   <LinkIcon size={18} />
                 </div>
                 <input
@@ -266,7 +266,7 @@ export default function Dashboard() {
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://example.com/your-very-long-url-here"
-                  className="flex-1 bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600 text-sm md:text-base py-2 min-w-0"
+                  className="flex-1 bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-600 text-sm md:text-base py-2 min-w-0 pr-2"
                 />
                   <button 
                     type="submit"
