@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/:shortcode([A-Za-z0-9]{4,12})",
+      "destination": "https://worker.priyanshbhatt20.workers.dev/:shortcode"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
