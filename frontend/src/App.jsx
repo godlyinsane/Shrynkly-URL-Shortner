@@ -23,10 +23,21 @@ import { backupLinkToDrive } from './utils/googleDrive';
 function RedirectHandler() {
   const { shortCode } = useParams();
   const navigate = useNavigate();
-  
+  const [targetUrl, setTargetUrl] = useState(null);
+  const [countdown, setCountdown] = useState(2);
+  const [error, setError] = useState(false);
+
+  // Inject no-referrer meta tag so destination site cannot see the user's previous page
   useEffect(() => {
-    // If it's a known frontend route that somehow slipped through, don't redirect
-    const knownRoutes = ['faq', 'about', 'disclaimer', 'how-it-works', 'dashboard', 'not-found'];
+    const meta = document.createElement('meta');
+    meta.name = 'referrer';
+    meta.content = 'no-referrer';
+    document.head.appendChild(meta);
+    return () => document.head.removeChild(meta);
+  }, []);
+
+  useEffect(() => {
+    const knownRoutes = ['faq', 'about', 'disclaimer', 'how-it-works', 'dashboard', 'not-found', 'contact', 'privacy-policy', 'terms-of-service'];
     if (knownRoutes.includes(shortCode)) return;
 
     const resolveLink = async () => {
@@ -35,24 +46,77 @@ function RedirectHandler() {
         const res = await fetch(`${apiUrl}/api/resolve/${shortCode}`);
         if (res.ok) {
           const data = await res.json();
-          window.location.replace(data.targetUrl);
+          setTargetUrl(data.targetUrl);
         } else {
-          // Instantly switch to the 404 page without a page reload bounce!
           navigate('/not-found', { replace: true });
         }
       } catch (err) {
-        navigate('/not-found', { replace: true });
+        setError(true);
       }
     };
 
     resolveLink();
   }, [shortCode, navigate]);
 
+  // Countdown and auto-redirect once target is known
+  useEffect(() => {
+    if (!targetUrl) return;
+    if (countdown <= 0) {
+      window.location.replace(targetUrl);
+      return;
+    }
+    const timer = setTimeout(() => setCountdown(c => c - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [targetUrl, countdown]);
+
+  const handleContinue = () => {
+    if (targetUrl) window.location.replace(targetUrl);
+  };
+
+  if (error) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
+        <h2 className="text-xl font-bold text-black dark:text-white mb-2">Link unavailable</h2>
+        <p className="text-gray-500">This link may have expired or been deleted.</p>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center">
-      <div className="w-8 h-8 border-4 border-black/10 border-t-black dark:border-white/10 dark:border-t-white rounded-full animate-spin mb-4" />
-      <h2 className="text-xl font-bold text-black dark:text-white">Redirecting...</h2>
-      <p className="text-gray-500 mt-2">Taking you to your destination</p>
+    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="w-full max-w-md bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-3xl p-10 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-none"
+      >
+        {!targetUrl ? (
+          <>
+            <div className="w-8 h-8 border-4 border-black/10 border-t-black dark:border-white/10 dark:border-t-white rounded-full animate-spin mx-auto mb-6" />
+            <h2 className="text-xl font-bold text-black dark:text-white">Resolving link...</h2>
+            <p className="text-gray-500 dark:text-gray-400 text-sm mt-2">Just a moment</p>
+          </>
+        ) : (
+          <>
+            <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center mx-auto mb-6">
+              <ArrowRight size={18} className="text-black dark:text-white" />
+            </div>
+            <h2 className="text-xl font-bold text-black dark:text-white mb-2">You are being redirected</h2>
+            <p className="text-gray-500 dark:text-gray-400 text-sm mb-6">You will be taken to the following destination:</p>
+            <div className="bg-gray-50 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl px-4 py-3 mb-6 text-left">
+              <p className="text-xs text-gray-400 dark:text-gray-500 mb-1 uppercase tracking-wider font-semibold">Destination</p>
+              <p className="text-sm text-black dark:text-white font-medium break-all leading-relaxed">{targetUrl}</p>
+            </div>
+            <button
+              onClick={handleContinue}
+              className="w-full bg-black text-white dark:bg-white dark:text-black py-3 rounded-xl font-semibold text-sm hover:opacity-80 transition-opacity mb-3"
+            >
+              Continue now
+            </button>
+            <p className="text-xs text-gray-400 dark:text-gray-500">Redirecting automatically in {countdown}s</p>
+          </>
+        )}
+      </motion.div>
     </div>
   );
 }

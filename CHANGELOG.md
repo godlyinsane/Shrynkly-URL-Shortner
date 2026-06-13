@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] - 2026-06-13
+
+### Redirect Interstitial Restored
+
+**What happened:** Clicking a short link was immediately bouncing users to the destination
+with no warning or transition. This was a regression introduced in v1.1.0 when the Vercel
+proxy rule bypassed the React application entirely, making the raw Cloudflare Worker
+serve a direct HTTP 302 instead of going through the frontend first.
+
+**Why it matters:** The interstitial serves two purposes. First, it gives the user a
+moment to see exactly where they are being sent before the redirect fires, so they can
+decide whether to continue. Second, injecting a `no-referrer` meta policy on the
+interstitial page strips the referrer header from the outgoing request, meaning the
+destination website cannot see what page or platform the user clicked the link from.
+
+### Added
+
+- **Redirect interstitial page** — Short code paths now resolve through the React
+  application instead of being proxied directly to the Cloudflare Worker. The
+  `RedirectHandler` component fetches the destination URL via `GET /api/resolve/:code`,
+  displays it to the user in a card UI, and auto-redirects after a 2-second countdown.
+  A manual "Continue now" button is also present for immediate redirect.
+
+- **Referrer privacy via `no-referrer` policy** — While the interstitial is mounted, a
+  `<meta name="referrer" content="no-referrer">` tag is injected into `<head>`. This
+  instructs the browser to omit the `Referer` header when following the redirect, so the
+  destination site receives no information about where the user came from.
+
+### Fixed
+
+- **Vercel short code proxy rule removed** — The `/:shortcode` rewrite rule that proxied
+  to the Cloudflare Worker directly has been removed from `frontend/vercel.json`. Short
+  code paths now fall through to the SPA catch-all (`/(.*) -> /index.html`), letting
+  React Router and `RedirectHandler` handle the flow. The worker's `GET /:code` edge
+  redirect remains in place for direct hits to the worker domain.
+
+---
+
 ## [1.1.1] - 2026-06-13
 
 ### Routing Fix — App Pages Resolving as Short Codes
@@ -86,6 +124,17 @@ found committed to the public repository in two files.
 
 - **Orphan `master` branch removed** — A stale `master` branch was accidentally created
   on the remote during a git push. It has been deleted; `main` is the sole tracked branch.
+
+### Regressions Introduced in This Version
+
+- **Redirect interstitial removed unintentionally** — The Vercel rewrite rule added to
+  proxy short codes to the Cloudflare Worker caused the frontend's `RedirectHandler`
+  component to be bypassed. Users were sent directly via HTTP 302 with no interstitial
+  page, no destination preview, and no referrer protection. Restored in v1.2.0.
+
+- **Dashboard link history broken** — Documented above under Fixed; listed here also as
+  a regression because the automated pass that introduced these changes removed endpoints
+  that were present and working in v1.0.0.
 
 ### Improved
 
