@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/:shortcode",
+      "destination": "https://worker.priyanshbhatt20.workers.dev/:shortcode"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
